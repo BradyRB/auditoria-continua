@@ -27,7 +27,12 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* Las extensiones del navegador inyectan atributos en <body> antes de que
+          React hidrate. `suppressHydrationWarning` es superficial: sólo ignora
+          los atributos de este elemento, no el contenido de la aplicación. */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

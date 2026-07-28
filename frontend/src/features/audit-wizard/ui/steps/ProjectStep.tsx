@@ -63,26 +63,12 @@ export function ProjectStep() {
 
   return (
     <StepPanel
-      description="Todo el trabajo del asistente queda asociado a un proyecto: sus fuentes, pruebas, ejecuciones y hallazgos."
-      title="Paso 1 · Proyecto"
-      aside={
-        <div className={styles.modeSwitch}>
-          <button
-            className={mode === "select" ? styles.modeActive : styles.mode}
-            onClick={() => setMode("select")}
-            type="button"
-          >
-            Seleccionar
-          </button>
-          <button
-            className={mode === "create" ? styles.modeActive : styles.mode}
-            onClick={() => setMode("create")}
-            type="button"
-          >
-            Crear nuevo
-          </button>
-        </div>
+      description={
+        mode === "create"
+          ? "Define el proyecto que agrupará las fuentes, pruebas, ejecuciones y hallazgos."
+          : "Todo el trabajo del asistente queda asociado a un proyecto: sus fuentes, pruebas, ejecuciones y hallazgos."
       }
+      title="Paso 1 · Proyecto"
     >
       {mode === "create" ? (
         <form
@@ -144,11 +130,11 @@ export function ProjectStep() {
             />
           </label>
 
-          <div className={styles.formActions}>
-            <button className={styles.submit} disabled={!isDraftValid || isSaving} type="submit">
-              {isSaving ? "Creando…" : "Crear proyecto y continuar"}
-            </button>
-          </div>
+          {/* El envío vive en la barra única del paso; este botón sólo permite
+              confirmar con Enter desde cualquier campo del formulario. */}
+          <button className={styles.hiddenSubmit} tabIndex={-1} type="submit">
+            Crear proyecto
+          </button>
         </form>
       ) : (
         <div className={styles.list}>
@@ -188,11 +174,24 @@ export function ProjectStep() {
         </div>
       )}
 
-      <WizardNav
-        blockedReason={projectId ? null : "Selecciona o crea un proyecto para continuar."}
-        nextLabel="Continuar a Prueba"
-        onNext={() => goToStep("prueba")}
-      />
+      {mode === "create" ? (
+        <WizardNav
+          blockedReason={isDraftValid ? null : "Escribe al menos el nombre del proyecto."}
+          isBusy={isSaving}
+          nextLabel="Crear proyecto y continuar"
+          onBack={() => setMode("select")}
+          backLabel="Cancelar"
+          onNext={() => void handleCreate()}
+        />
+      ) : (
+        <WizardNav
+          blockedReason={projectId ? null : "Selecciona o crea un proyecto para continuar."}
+          nextLabel="Continuar a Prueba"
+          onNext={() => goToStep("prueba")}
+          onSecondary={() => setMode("create")}
+          secondaryLabel="Crear proyecto nuevo"
+        />
+      )}
     </StepPanel>
   );
 }

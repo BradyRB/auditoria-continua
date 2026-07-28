@@ -121,28 +121,6 @@
   margin: 0;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.primaryButton {
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  color: #ffffff;
-  cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 640;
-  padding: 0.55rem 1.2rem;
-}
-
-.primaryButton:disabled {
-  background: var(--border-strong);
-  border-color: var(--border-strong);
-  cursor: not-allowed;
-}
-
 @media (max-width: 860px) {
   .controls {
     grid-template-columns: 1fr;

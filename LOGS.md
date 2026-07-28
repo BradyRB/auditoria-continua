@@ -192,3 +192,23 @@ Cada entrada debe incluir:
   - `pnpm build`: compila y genera las 9 rutas
   - verificacion en navegador headless con datos reales: `/` responde 307 hacia `/wizard/proyecto`, y los pasos 2, 3, 4 y 5 renderizan cada uno como una sola pantalla con una unica barra de navegacion
 - Resultado: el asistente pasa a ser el flujo principal y visible del producto, con un paso por pantalla y sin bloques apilados.
+
+### 2026-07-28 - Botones en una sola linea, creacion de proyecto y bloqueo de hidratacion
+- Solicitud: (1) no se podia crear el proyecto, (2) todas las pantallas deben tener los botones en la misma linea, (3) error reportado en `layout.tsx` sobre la etiqueta `<body>`.
+- Diagnostico:
+  1. La causa raiz de que "no se dejara crear el proyecto" no estaba en el formulario ni en la API: se comprobo que `POST /api/projects` responde 201 con el payload exacto del formulario. El problema real era que la pagina **no hidrataba**. Next bloquea en desarrollo los recursos `/_next/*` pedidos desde un origen distinto de `localhost`; con Docker el servidor escucha en `0.0.0.0`, se dispara el bloqueo, y la pagina se renderiza pero queda sin interactividad: ningun boton responde.
+  2. Ademas, la accion de crear vivia en una segunda fila de botones dentro del formulario, mientras la barra del asistente mostraba un boton deshabilitado con el mensaje de que faltaba seleccionar proyecto.
+  3. El error de `<body>` no se reprodujo en un navegador limpio; la firma corresponde a extensiones que inyectan atributos antes de la hidratacion.
+- Acciones realizadas:
+  - se agrego `allowedDevOrigins` en `next.config.ts` cubriendo localhost, 127.0.0.1, 0.0.0.0 y rangos de red privada
+  - se agrego `suppressHydrationWarning` en `<body>`, que es superficial y solo ignora los atributos de ese elemento
+  - `WizardNav` acepta ahora una accion secundaria y concentra en una sola linea: retroceder, motivo de bloqueo, secundaria y principal
+  - paso 1: se elimino la fila de botones del formulario y el conmutador del encabezado; crear y cancelar viven en la barra unica
+  - paso 3: el borrador del mapeo subio a `DataStep`, `ColumnMappingEditor` quedo controlado y sin boton propio de guardar; el boton principal guarda y avanza, y el bloqueo se evalua contra el borrador local para evitar el punto muerto
+  - paso 4: `Guardar sin avanzar` paso del encabezado a la barra unica como accion secundaria
+- Validacion ejecutada:
+  - se automatizo el paso 1 por Chrome DevTools Protocol: abrir el formulario, escribir el nombre y pulsar crear; la URL pasa a `?project=<id>` sin errores de consola
+  - se confirmo que el bloqueo cross-origin desaparece del log tras el cambio y que la creacion funciona tambien accediendo por 127.0.0.1
+  - se verifico por medicion de posiciones que en los pasos 3, 4 y 5 los botones del pie comparten una unica linea
+  - `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build` y `uv run pytest`: sin errores
+- Resultado: la creacion de proyecto funciona, cada pantalla expone una unica fila de acciones y se elimino la causa por la que la aplicacion parecia muerta en Docker.

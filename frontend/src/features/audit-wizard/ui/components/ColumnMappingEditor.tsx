@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import type { ProjectMappings, UploadedFile } from "@/domain/audit";
-import { api } from "@/lib/api";
 
 import { StatusMessage } from "./StatusMessage";
 import styles from "./ColumnMappingEditor.module.css";
 
-type MappingRow = {
+export type MappingRow = {
   canonical_field: string;
   uploaded_file_id: string;
   source_column: string;
@@ -17,17 +16,8 @@ type MappingRow = {
   reason: string | null;
 };
 
-type ColumnMappingEditorProps = {
-  projectId: string;
-  testCode: string;
-  mappings: ProjectMappings | null;
-  files: UploadedFile[];
-  onSaved: () => Promise<void>;
-  onError: (message: string) => void;
-};
-
 /** Combina lo ya guardado con las propuestas determinísticas del backend. */
-function buildRows(mappings: ProjectMappings | null): MappingRow[] {
+export function buildMappingRows(mappings: ProjectMappings | null): MappingRow[] {
   if (mappings === null) {
     return [];
   }
@@ -69,25 +59,27 @@ function buildRows(mappings: ProjectMappings | null): MappingRow[] {
   });
 }
 
+/** Un mapeo está completo cuando cada campo requerido tiene origen y confirmación. */
+export function isMappingComplete(rows: MappingRow[]): boolean {
+  return (
+    rows.length > 0 &&
+    rows.every((row) => row.uploaded_file_id && row.source_column && row.confirmed)
+  );
+}
+
+type ColumnMappingEditorProps = {
+  mappings: ProjectMappings | null;
+  files: UploadedFile[];
+  rows: MappingRow[];
+  onChange: (rows: MappingRow[]) => void;
+};
+
 export function ColumnMappingEditor({
-  projectId,
-  testCode,
   mappings,
   files,
-  onSaved,
-  onError,
+  rows,
+  onChange,
 }: ColumnMappingEditorProps) {
-  const [rows, setRows] = useState<MappingRow[]>(() => buildRows(mappings));
-  const [isSaving, setIsSaving] = useState(false);
-
-  // Ajuste de estado derivado durante el render: cuando el backend devuelve
-  // mapeos nuevos, la edición local se reconstruye a partir de ellos.
-  const [syncedMappings, setSyncedMappings] = useState(mappings);
-  if (mappings !== syncedMappings) {
-    setSyncedMappings(mappings);
-    setRows(buildRows(mappings));
-  }
-
   const columnsByFile = useMemo(() => {
     const result = new Map<string, string[]>();
     for (const file of files) {
@@ -97,45 +89,12 @@ export function ColumnMappingEditor({
   }, [files]);
 
   const updateRow = (field: string, patch: Partial<MappingRow>) => {
-    setRows((current) =>
-      current.map((row) => (row.canonical_field === field ? { ...row, ...patch } : row)),
-    );
+    onChange(rows.map((row) => (row.canonical_field === field ? { ...row, ...patch } : row)));
   };
 
   const confirmedCount = rows.filter(
     (row) => row.confirmed && row.uploaded_file_id && row.source_column,
   ).length;
-
-  const handleAcceptAllProposals = () => {
-    setRows((current) =>
-      current.map((row) =>
-        row.uploaded_file_id && row.source_column ? { ...row, confirmed: true } : row,
-      ),
-    );
-  };
-
-  const handleSave = async () => {
-    setIsSaving(true);
-    try {
-      await api.saveMappings(projectId, {
-        test_code: testCode,
-        mappings: rows
-          .filter((row) => row.uploaded_file_id && row.source_column)
-          .map((row) => ({
-            uploaded_file_id: row.uploaded_file_id,
-            canonical_field: row.canonical_field,
-            source_column: row.source_column,
-            transformation: null,
-            confirmed: row.confirmed,
-          })),
-      });
-      await onSaved();
-    } catch (error) {
-      onError(error instanceof Error ? error.message : "No se pudo guardar el mapeo.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
 
   if (mappings === null) {
     return <StatusMessage tone="info">Selecciona una prueba para mapear sus campos.</StatusMessage>;
@@ -155,7 +114,17 @@ export function ColumnMappingEditor({
         <p className={styles.progress}>
           {confirmedCount} de {rows.length} campos canónicos confirmados
         </p>
-        <button className={styles.ghostButton} onClick={handleAcceptAllProposals} type="button">
+        <button
+          className={styles.ghostButton}
+          onClick={() =>
+            onChange(
+              rows.map((row) =>
+                row.uploaded_file_id && row.source_column ? { ...row, confirmed: true } : row,
+              ),
+            )
+          }
+          type="button"
+        >
           Confirmar todas las propuestas
         </button>
       </div>
@@ -236,17 +205,6 @@ export function ColumnMappingEditor({
           );
         })}
       </ul>
-
-      <div className={styles.actions}>
-        <button
-          className={styles.primaryButton}
-          disabled={isSaving}
-          onClick={() => void handleSave()}
-          type="button"
-        >
-          {isSaving ? "Guardando…" : "Guardar mapeo"}
-        </button>
-      </div>
     </div>
   );
 }

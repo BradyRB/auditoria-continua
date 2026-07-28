@@ -138,20 +138,7 @@ export function ConfigurationStep() {
   };
 
   return (
-    <StepPanel
-      description={descriptions[section]}
-      title="Paso 4 · Configuración"
-      aside={
-        <button
-          className={styles.saveDraft}
-          disabled={isSaving}
-          onClick={() => void handleSave(false)}
-          type="button"
-        >
-          Guardar sin avanzar
-        </button>
-      }
-    >
+    <StepPanel description={descriptions[section]} title="Paso 4 · Configuración">
       <StepTabs activeId={section} onSelect={(id) => setSection(id as SectionId)} tabs={tabs} />
 
       <div className={styles.section}>
@@ -213,6 +200,8 @@ export function ConfigurationStep() {
         nextLabel="Confirmar y continuar a Ejecución"
         onBack={() => goToStep("datos")}
         onNext={() => void handleSave(true)}
+        onSecondary={() => void handleSave(false)}
+        secondaryLabel="Guardar sin avanzar"
       />
     </StepPanel>
   );

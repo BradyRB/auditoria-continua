@@ -23,8 +23,13 @@
   color: var(--text-muted);
   font-size: 0.82rem;
   margin: 0;
-  max-width: 32rem;
+  max-width: 26rem;
   text-align: right;
+}
+
+.secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .primary,
