@@ -105,116 +105,115 @@ export function TestStep() {
       : null;
 
   return (
-    <>
-      <StepPanel
-        description="Elige la prueba del catálogo de 26 pruebas de auditoría continua."
-        title="Paso 2 · Seleccionar la prueba"
-      >
-        <label className={styles.search}>
-          <span className={styles.srOnly}>Buscar prueba</span>
-          <input
-            className={styles.searchInput}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar por código, nombre o propósito…"
-            value={query}
-          />
-        </label>
+    <StepPanel
+      description="Elige la prueba del catálogo y define su encargo. Los tres campos quedan impresos en el informe final."
+      title="Paso 2 · Prueba"
+    >
+      <div className={styles.layout}>
+        <div className={styles.catalogPane}>
+          <label className={styles.search}>
+            <span className={styles.srOnly}>Buscar prueba</span>
+            <input
+              className={styles.searchInput}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Buscar por código, nombre o propósito…"
+              value={query}
+            />
+          </label>
 
-        <div className={styles.catalog}>
-          {filteredCatalog.map((item) => {
-            const isSelected = item.code === testCode;
-            return (
-              <button
-                aria-pressed={isSelected}
-                className={`${styles.testCard} ${isSelected ? styles.testCardSelected : ""}`}
-                key={item.code}
-                onClick={() => selectTest(item.code)}
-                type="button"
-              >
-                <span className={styles.testHeader}>
-                  <span className={styles.testCode}>{item.code}</span>
-                  <span className={styles.testCategory}>{item.category}</span>
-                </span>
-                <span className={styles.testName}>{item.name}</span>
-                <span className={styles.testDescription}>{item.description}</span>
-              </button>
-            );
-          })}
-          {filteredCatalog.length === 0 ? (
-            <StatusMessage tone="info">No hay pruebas para el filtro actual.</StatusMessage>
-          ) : null}
-        </div>
-      </StepPanel>
-
-      <StepPanel
-        description="Estos tres campos definen el encargo y quedan impresos en el informe final."
-        title="Paso 2 · Objetivo, alcance y criterio de excepción"
-      >
-        {!testCode ? (
-          <StatusMessage tone="info">
-            Selecciona una prueba arriba para definir su encargo.
-          </StatusMessage>
-        ) : (
-          <div className={styles.brief}>
-            {definition ? (
-              <div className={styles.reference}>
-                <p className={styles.referenceTitle}>Referencia del catálogo</p>
-                <p className={styles.referenceText}>{definition.objective}</p>
-                <p className={styles.referenceMeta}>
-                  Fuentes requeridas: {definition.required_sources.join(", ")}
-                </p>
-              </div>
+          <div className={styles.catalog}>
+            {filteredCatalog.map((item) => {
+              const isSelected = item.code === testCode;
+              return (
+                <button
+                  aria-pressed={isSelected}
+                  className={`${styles.testCard} ${isSelected ? styles.testCardSelected : ""}`}
+                  key={item.code}
+                  onClick={() => selectTest(item.code)}
+                  type="button"
+                >
+                  <span className={styles.testHeader}>
+                    <span className={styles.testCode}>{item.code}</span>
+                    <span className={styles.testCategory}>{item.category}</span>
+                  </span>
+                  <span className={styles.testName}>{item.name}</span>
+                </button>
+              );
+            })}
+            {filteredCatalog.length === 0 ? (
+              <p className={styles.emptyCatalog}>No hay pruebas para el filtro actual.</p>
             ) : null}
-
-            <label className={styles.field}>
-              <span className={styles.label}>Objetivo</span>
-              <span className={styles.hint}>Qué busca demostrar o descartar esta prueba.</span>
-              <textarea
-                className={styles.textarea}
-                onChange={(event) => setBrief({ ...brief, objective: event.target.value })}
-                rows={3}
-                value={brief.objective}
-              />
-            </label>
-
-            <label className={styles.field}>
-              <span className={styles.label}>Alcance</span>
-              <span className={styles.hint}>
-                Período, unidades, productos o poblaciones que quedan dentro y fuera.
-              </span>
-              <textarea
-                className={styles.textarea}
-                onChange={(event) => setBrief({ ...brief, scope: event.target.value })}
-                rows={3}
-                value={brief.scope}
-              />
-            </label>
-
-            <label className={styles.field}>
-              <span className={styles.label}>Criterio de excepción</span>
-              <span className={styles.hint}>
-                Regla concreta que convierte un registro en excepción. Debe ser verificable.
-              </span>
-              <textarea
-                className={styles.textarea}
-                onChange={(event) =>
-                  setBrief({ ...brief, exception_criteria: event.target.value })
-                }
-                rows={3}
-                value={brief.exception_criteria}
-              />
-            </label>
           </div>
-        )}
+        </div>
 
-        <WizardNav
-          blockedReason={blockedReason}
-          isBusy={isSaving}
-          nextLabel="Guardar y continuar a Datos"
-          onBack={() => goToStep("proyecto")}
-          onNext={() => void handleContinue()}
-        />
-      </StepPanel>
-    </>
+        <div className={styles.briefPane}>
+          {!testCode ? (
+            <StatusMessage tone="info">
+              Selecciona una prueba a la izquierda para definir su encargo.
+            </StatusMessage>
+          ) : (
+            <>
+              {definition ? (
+                <div className={styles.reference}>
+                  <p className={styles.referenceTitle}>
+                    {definition.code} · {definition.name}
+                  </p>
+                  <p className={styles.referenceMeta}>
+                    Fuentes requeridas: {definition.required_sources.join(", ")}
+                  </p>
+                </div>
+              ) : null}
+
+              <label className={styles.field}>
+                <span className={styles.label}>Objetivo</span>
+                <span className={styles.hint}>Qué busca demostrar o descartar esta prueba.</span>
+                <textarea
+                  className={styles.textarea}
+                  onChange={(event) => setBrief({ ...brief, objective: event.target.value })}
+                  rows={3}
+                  value={brief.objective}
+                />
+              </label>
+
+              <label className={styles.field}>
+                <span className={styles.label}>Alcance</span>
+                <span className={styles.hint}>
+                  Período, unidades, productos o poblaciones dentro y fuera.
+                </span>
+                <textarea
+                  className={styles.textarea}
+                  onChange={(event) => setBrief({ ...brief, scope: event.target.value })}
+                  rows={3}
+                  value={brief.scope}
+                />
+              </label>
+
+              <label className={styles.field}>
+                <span className={styles.label}>Criterio de excepción</span>
+                <span className={styles.hint}>
+                  Regla concreta que convierte un registro en excepción. Debe ser verificable.
+                </span>
+                <textarea
+                  className={styles.textarea}
+                  onChange={(event) =>
+                    setBrief({ ...brief, exception_criteria: event.target.value })
+                  }
+                  rows={3}
+                  value={brief.exception_criteria}
+                />
+              </label>
+            </>
+          )}
+        </div>
+      </div>
+
+      <WizardNav
+        blockedReason={blockedReason}
+        isBusy={isSaving}
+        nextLabel="Guardar y continuar a Datos"
+        onBack={() => goToStep("proyecto")}
+        onNext={() => void handleContinue()}
+      />
+    </StepPanel>
   );
 }

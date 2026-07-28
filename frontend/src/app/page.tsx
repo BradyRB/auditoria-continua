@@ -1,5 +1,6 @@
-import { AuditWorkbenchPage } from "@/features/audit-workbench/ui/pages/AuditWorkbenchPage";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return <AuditWorkbenchPage />;
+  // El asistente es el flujo principal del producto: la raíz entra directo al paso 1.
+  redirect("/wizard/proyecto");
 }

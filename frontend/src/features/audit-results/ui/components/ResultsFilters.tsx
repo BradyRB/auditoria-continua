@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuditExecution } from "@/features/audit-workbench/domain/types";
+import type { AuditExecution } from "@/domain/audit";
 import {
   CLASSIFICATION_LABELS,
   CLASSIFICATION_OPTIONS,

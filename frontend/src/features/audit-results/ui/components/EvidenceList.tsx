@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import type { FindingEvidence } from "@/features/audit-workbench/domain/types";
+import type { FindingEvidence } from "@/domain/audit";
 import { apiFileUrl } from "@/lib/api";
 
 import styles from "./EvidenceList.module.css";

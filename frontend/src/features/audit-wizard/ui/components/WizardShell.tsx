@@ -84,11 +84,8 @@ export function WizardShell({ children }: WizardShellProps) {
           </div>
 
           <div className={styles.headerActions}>
-            <Link className={styles.linkGhost} href="/">
-              Dashboard
-            </Link>
             <Link className={styles.linkGhost} href={resultsHref}>
-              Resultados
+              Ver resultados
             </Link>
           </div>
         </div>

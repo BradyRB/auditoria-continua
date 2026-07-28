@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { Finding, FindingClassification } from "@/features/audit-workbench/domain/types";
+import type { Finding, FindingClassification } from "@/domain/audit";
 import {
   CLASSIFICATION_LABELS,
   CLASSIFICATION_OPTIONS,

@@ -1,15 +1,43 @@
+.layout {
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+}
+
+.readyBadge,
+.blockedBadge {
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.22rem 0.7rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.readyBadge {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.blockedBadge {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
 .summary {
   display: grid;
   gap: 0.1rem;
   margin: 0;
+  min-width: 0;
 }
 
 .row {
   border-bottom: 1px solid var(--border);
   display: grid;
   gap: 0.5rem;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  padding: 0.6rem 0;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  padding: 0.5rem 0;
 }
 
 .row:last-child {
@@ -18,13 +46,13 @@
 
 .row dt {
   color: var(--text-muted);
-  font-size: 0.83rem;
+  font-size: 0.81rem;
   font-weight: 640;
 }
 
 .row dd {
   color: var(--text-strong);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.45;
   margin: 0;
   overflow-wrap: anywhere;
@@ -43,18 +71,25 @@
   font-weight: 640;
 }
 
+.sidePane {
+  align-content: start;
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
 .result {
   background: var(--accent-soft);
   border: 1px solid var(--accent);
   border-radius: var(--radius-md);
   display: grid;
-  gap: 0.5rem;
-  padding: 1rem 1.15rem;
+  gap: 0.45rem;
+  padding: 0.95rem 1.05rem;
 }
 
 .resultTitle {
   color: var(--accent-strong);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 680;
   margin: 0;
   text-transform: capitalize;
@@ -63,7 +98,7 @@
 .resultList {
   color: var(--text-strong);
   display: grid;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   gap: 0.15rem;
   list-style: none;
   margin: 0;
@@ -72,7 +107,7 @@
 
 .resultHint {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.45;
   margin: 0;
 }
@@ -83,15 +118,21 @@
   border-radius: var(--radius-sm);
   color: #ffffff;
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 640;
   justify-self: start;
-  margin-top: 0.25rem;
-  padding: 0.5rem 1.1rem;
+  margin-top: 0.2rem;
+  padding: 0.45rem 1rem;
 }
 
 .resultsButton:hover {
   background: var(--accent-strong);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {

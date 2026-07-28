@@ -50,6 +50,9 @@ Antes de iniciar cualquier tarea, el agente debe leer:
 
 ## Decisiones duraderas del asistente y de resultados
 - El flujo de trabajo del producto es un asistente de cinco pasos (Proyecto, Prueba, Datos, Configuración, Ejecución) más una pantalla independiente de Resultados. Los pasos son rutas propias bajo `/wizard/*`; Resultados vive en `/resultados`.
+- El asistente **es** el producto: la raíz `/` redirige al paso 1. Se eliminó el dashboard monolítico `AuditWorkbenchPage`, que tenía todas las operaciones apiladas en una sola pantalla y contradecía el flujo guiado.
+- Regla de diseño del asistente: **un paso = una pantalla = una barra de navegación**. Ningún paso apila varios paneles ni repite los botones de avanzar y retroceder. Cuando un paso tiene varias tareas internas se resuelven con pestañas (`StepTabs`) dentro de la misma pantalla, y cada pestaña expone su estado (cumplido, pendiente, bloqueado).
+- Los tipos de dominio compartidos entre el asistente y Resultados viven en `frontend/src/domain/audit.ts`, no dentro de una feature.
 - El proyecto y la prueba viajan en la URL (`?project=&test=`) para que cada paso sea recargable y enlazable. El resto del estado se deriva siempre del backend.
 - Se separa el catálogo inmutable (`AuditTestDefinition`) del encargo concreto del usuario (`TestConfiguration`: objetivo, alcance, criterio de excepción, parámetros y periodicidad). El catálogo propone; la organización decide.
 - El alistamiento de una prueba lo calcula el backend en `GET /api/projects/{id}/test-configurations/{code}/readiness`. Es la única fuente de verdad: la casilla "prueba lista" sólo puede confirmarse si las verificaciones bloqueantes pasan, y la ejecución se rechaza si la configuración existe y no está lista.

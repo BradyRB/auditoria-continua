@@ -1,4 +1,4 @@
-import type { Finding } from "@/features/audit-workbench/domain/types";
+import type { Finding } from "@/domain/audit";
 import { CLASSIFICATION_LABELS } from "@/features/audit-results/domain/classification";
 
 import styles from "./ResultsSummary.module.css";

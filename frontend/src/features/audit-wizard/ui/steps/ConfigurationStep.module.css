@@ -1,4 +1,11 @@
+.section {
+  display: grid;
+  gap: 1rem;
+  min-height: 18rem;
+}
+
 .scheduleGrid {
+  align-content: start;
   display: grid;
   gap: 0.9rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -51,11 +58,6 @@
 .confirmDisabled {
   color: var(--text-subtle);
   cursor: not-allowed;
-}
-
-.actions {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .saveDraft {

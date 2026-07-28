@@ -156,15 +156,26 @@ independiente de resultados.
 
 | Paso | Ruta | Qué resuelve |
 | --- | --- | --- |
-| 1. Proyecto | `/wizard/proyecto` | Crear o seleccionar el proyecto. |
+| 1. Proyecto | `/` y `/wizard/proyecto` | Crear o seleccionar el proyecto. |
 | 2. Prueba | `/wizard/prueba` | Elegir la prueba del catálogo y declarar objetivo, alcance y criterio de excepción. |
 | 3. Datos | `/wizard/datos` | Cargar archivos, validar su calidad y mapear columnas al modelo canónico. |
 | 4. Configuración | `/wizard/configuracion` | Definir parámetros y periodicidad, y confirmar que la prueba está lista. |
 | 5. Ejecución | `/wizard/ejecucion` | Revisar el resumen del encargo y ejecutar la prueba. |
 | 6. Resultados | `/resultados` | Revisar excepciones, clasificar hallazgos, adjuntar evidencias y generar el informe. |
 
-El proyecto y la prueba viajan en la URL (`?project=&test=`), de modo que cada
-paso se puede recargar y compartir.
+La raíz `/` entra directo al paso 1: el asistente es el flujo principal del
+producto, no una pantalla secundaria. El proyecto y la prueba viajan en la URL
+(`?project=&test=`), de modo que cada paso se puede recargar y compartir.
+
+Cada paso es **una sola pantalla** con **una sola barra de navegación**
+(`← Volver` / `Continuar →`) al pie. Los pasos con varias tareas internas las
+resuelven con pestañas dentro de la misma pantalla, no apilando bloques:
+
+- Paso 3: `Cargar archivos` · `Validar calidad` · `Mapear columnas`
+- Paso 4: `Parámetros` · `Periodicidad` · `Prueba lista`
+
+Las pestañas muestran su propio estado (`✓` cumplido, `•` pendiente,
+`!` bloqueado) para que se vea qué falta sin tener que entrar a cada una.
 
 ### Reglas del asistente
 

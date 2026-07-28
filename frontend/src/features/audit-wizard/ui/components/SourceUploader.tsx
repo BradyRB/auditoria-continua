@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import type { AuditTestDefinition, DataSource, UploadedFile } from "@/features/audit-workbench/domain/types";
+import type { AuditTestDefinition, DataSource, UploadedFile } from "@/domain/audit";
 import { api, formatBytes } from "@/lib/api";
 
 import { StatusMessage } from "./StatusMessage";

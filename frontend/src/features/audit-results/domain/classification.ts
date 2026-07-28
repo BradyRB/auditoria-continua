@@ -1,4 +1,4 @@
-import type { FindingClassification } from "@/features/audit-workbench/domain/types";
+import type { FindingClassification } from "@/domain/audit";
 
 export const CLASSIFICATION_LABELS: Record<FindingClassification, string> = {
   confirmed_exception: "Excepción confirmada",

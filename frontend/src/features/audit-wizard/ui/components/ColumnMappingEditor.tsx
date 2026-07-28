@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import type { ProjectMappings, UploadedFile } from "@/features/audit-workbench/domain/types";
+import type { ProjectMappings, UploadedFile } from "@/domain/audit";
 import { api } from "@/lib/api";
 
 import { StatusMessage } from "./StatusMessage";

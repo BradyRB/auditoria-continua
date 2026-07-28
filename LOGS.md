@@ -160,3 +160,35 @@ Cada entrada debe incluir:
   - `pnpm build`: compila y genera las 9 rutas
   - prueba de humo con backend y frontend reales: se creó un proyecto, se cargaron dos archivos, se validó calidad, se mapearon seis campos, se configuró y confirmó la prueba C-16, se ejecutó (2 registros analizados, 1 excepción), se clasificó el hallazgo, se adjuntó evidencia y se generó y descargó el informe; se verificó en navegador headless que el asistente y la pantalla de Resultados renderizan esos datos reales
 - Resultado: el sistema queda operando como asistente de cinco pasos con una pantalla independiente de Resultados, con el alistamiento verificado en el backend y trazabilidad desde el encargo hasta el informe firmado por revisión humana.
+
+### 2026-07-28 - Correccion del asistente: una pantalla por paso y eliminacion del dashboard
+- Solicitud: el usuario reporto que al abrir `localhost:3000` veia todo apilado en una sola pantalla en lugar de un wizard con botones de avanzar y retroceder.
+- Diagnostico: eran dos problemas distintos.
+  1. La raiz `/` seguia renderizando `AuditWorkbenchPage`, el dashboard monolitico anterior. El asistente existia pero quedaba escondido en `/wizard/*`, una URL que el usuario nunca iba a alcanzar.
+  2. Dentro del propio asistente, los pasos 3, 4 y 5 apilaban 4, 4 y 3 paneles respectivamente y repetian la barra de navegacion. Eso no era un paso de asistente sino media pantalla monolitica dentro de un asistente.
+- Decisiones del usuario: eliminar el dashboard viejo y dejar cada paso como una sola pantalla compacta con pestanas internas.
+- Acciones realizadas:
+  - se promovieron los tipos de dominio compartidos de `features/audit-workbench/domain/types.ts` a `src/domain/audit.ts` y se reescribieron sus 26 importaciones
+  - se elimino por completo la feature `audit-workbench` (37 archivos)
+  - la raiz `/` ahora redirige a `/wizard/proyecto`
+  - se creo `StepTabs`, un componente de pestanas que expone el estado de cada seccion (cumplido, pendiente, bloqueado)
+  - se reescribio el paso 3 como una pantalla con pestanas `Cargar archivos`, `Validar calidad` y `Mapear columnas`
+  - se reescribio el paso 4 como una pantalla con pestanas `Parametros`, `Periodicidad` y `Prueba lista`, con `Guardar sin avanzar` movido a la cabecera
+  - se reescribio el paso 2 como una pantalla de dos columnas: catalogo desplazable a la izquierda y encargo a la derecha
+  - se reescribio el paso 5 como una pantalla de dos columnas: resumen del encargo y panel lateral de estado o resultado
+  - todos los pasos quedaron con exactamente una barra `Volver` / `Continuar`
+  - se quitaron los enlaces al dashboard eliminado en el shell del asistente y en Resultados
+- Archivos creados o modificados:
+  - `frontend/src/domain/audit.ts` (nuevo, movido)
+  - `frontend/src/features/audit-workbench/**` (eliminado)
+  - `frontend/src/app/page.tsx`
+  - `frontend/src/features/audit-wizard/ui/components/StepTabs.tsx` y su CSS module
+  - `frontend/src/features/audit-wizard/ui/steps/{TestStep,DataStep,ConfigurationStep,ExecutionStep}.tsx` y sus CSS modules
+  - `frontend/src/features/audit-wizard/ui/components/WizardShell.tsx`
+  - `frontend/src/features/audit-results/ui/pages/ResultsPage.tsx`
+  - `README.md`, `MEMORY.md`, `LOGS.md`
+- Validacion ejecutada:
+  - `pnpm exec tsc --noEmit` y `pnpm lint`: sin errores ni advertencias
+  - `pnpm build`: compila y genera las 9 rutas
+  - verificacion en navegador headless con datos reales: `/` responde 307 hacia `/wizard/proyecto`, y los pasos 2, 3, 4 y 5 renderizan cada uno como una sola pantalla con una unica barra de navegacion
+- Resultado: el asistente pasa a ser el flujo principal y visible del producto, con un paso por pantalla y sin bloques apilados.

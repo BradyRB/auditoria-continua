@@ -9,7 +9,7 @@ import type {
   AuditProject,
   Finding,
   FindingClassification,
-} from "@/features/audit-workbench/domain/types";
+} from "@/domain/audit";
 import type { AuditReport } from "@/features/audit-wizard/domain/types";
 import { StatusMessage } from "@/features/audit-wizard/ui/components/StatusMessage";
 import { StepPanel } from "@/features/audit-wizard/ui/components/StepPanel";
@@ -168,14 +168,11 @@ export function ResultsPage() {
         </div>
 
         <div className={styles.headerActions}>
-          <Link className={styles.linkGhost} href="/">
-            Dashboard
-          </Link>
           <Link
             className={styles.linkGhost}
             href={projectId ? `/wizard/proyecto?project=${projectId}` : "/wizard/proyecto"}
           >
-            Asistente
+            ← Volver al asistente
           </Link>
         </div>
       </header>

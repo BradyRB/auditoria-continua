@@ -10,7 +10,7 @@ import type {
   HealthStatus,
   ProjectMappings,
   UploadedFile,
-} from "@/features/audit-workbench/domain/types";
+} from "@/domain/audit";
 import type {
   AuditReport,
   FileQualityReport,

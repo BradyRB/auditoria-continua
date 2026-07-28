@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import type { AuditExecutionDetail } from "@/features/audit-workbench/domain/types";
+import type { AuditExecutionDetail } from "@/domain/audit";
 import { PERIODICITY_LABELS } from "@/features/audit-wizard/domain/steps";
 import { ReadinessChecklist } from "@/features/audit-wizard/ui/components/ReadinessChecklist";
 import { StatusMessage } from "@/features/audit-wizard/ui/components/StatusMessage";
@@ -69,11 +69,18 @@ export function ExecutionStep() {
   };
 
   return (
-    <>
-      <StepPanel
-        description="Confirma que lo que se va a ejecutar corresponde al encargo definido."
-        title="Paso 5 · Resumen de la prueba"
-      >
+    <StepPanel
+      description="Revisa que lo que se va a ejecutar corresponde al encargo definido."
+      title="Paso 5 · Ejecución"
+      aside={
+        readiness?.is_ready ? (
+          <span className={styles.readyBadge}>Lista para ejecutar</span>
+        ) : (
+          <span className={styles.blockedBadge}>Verificaciones pendientes</span>
+        )
+      }
+    >
+      <div className={styles.layout}>
         <dl className={styles.summary}>
           <div className={styles.row}>
             <dt>Proyecto</dt>
@@ -105,17 +112,12 @@ export function ExecutionStep() {
             </dd>
           </div>
           <div className={styles.row}>
-            <dt>Archivos</dt>
+            <dt>Datos</dt>
             <dd>
-              {files.length} cargado(s) · calidad {quality?.verdict ?? "sin evaluar"}
-            </dd>
-          </div>
-          <div className={styles.row}>
-            <dt>Mapeo</dt>
-            <dd>
+              {files.length} archivo(s) · calidad {quality?.verdict ?? "sin evaluar"} ·{" "}
               {mappings?.is_complete
-                ? `${mappings.required_fields.length} campos confirmados`
-                : "Incompleto"}
+                ? `${mappings.required_fields.length} campos mapeados`
+                : "mapeo incompleto"}
             </dd>
           </div>
           <div className={styles.row}>
@@ -135,62 +137,54 @@ export function ExecutionStep() {
             </dd>
           </div>
         </dl>
-      </StepPanel>
 
-      <StepPanel
-        description="La ejecución es determinística y no modifica ningún registro de origen."
-        title="Paso 5 · Ejecutar"
-      >
-        {readiness?.is_ready ? (
-          <StatusMessage title="La prueba está lista" tone="success">
-            Todas las verificaciones bloqueantes pasaron.
-          </StatusMessage>
-        ) : (
-          <>
-            <StatusMessage title="La prueba todavía no puede ejecutarse" tone="warning">
-              Resuelve las verificaciones pendientes en el paso de configuración.
+        <aside className={styles.sidePane}>
+          {execution ? (
+            <div className={styles.result}>
+              <p className={styles.resultTitle}>Ejecución {execution.status}</p>
+              <ul className={styles.resultList}>
+                <li>
+                  Registros analizados: <strong>{execution.records_analyzed ?? 0}</strong>
+                </li>
+                <li>
+                  Excepciones detectadas: <strong>{execution.exceptions_found ?? 0}</strong>
+                </li>
+              </ul>
+              <p className={styles.resultHint}>
+                Las excepciones son indicios sujetos a revisión humana.
+              </p>
+              <button
+                className={styles.resultsButton}
+                onClick={() =>
+                  router.push(`/resultados?project=${projectId}&execution=${execution.id}`)
+                }
+                type="button"
+              >
+                Ir a Resultados →
+              </button>
+            </div>
+          ) : readiness?.is_ready ? (
+            <StatusMessage title="Todo verificado" tone="success">
+              Puedes ejecutar la prueba cuando quieras.
             </StatusMessage>
-            <ReadinessChecklist readiness={readiness} />
-          </>
-        )}
+          ) : (
+            <>
+              <StatusMessage tone="warning">Resuelve lo pendiente para ejecutar.</StatusMessage>
+              <ReadinessChecklist readiness={readiness} />
+            </>
+          )}
+        </aside>
+      </div>
 
-        {execution ? (
-          <div className={styles.result}>
-            <p className={styles.resultTitle}>Ejecución {execution.status}</p>
-            <ul className={styles.resultList}>
-              <li>
-                Registros analizados: <strong>{execution.records_analyzed ?? 0}</strong>
-              </li>
-              <li>
-                Excepciones detectadas: <strong>{execution.exceptions_found ?? 0}</strong>
-              </li>
-            </ul>
-            <p className={styles.resultHint}>
-              Las excepciones son indicios sujetos a revisión humana. Clasifícalas y adjunta
-              evidencias en la pantalla de resultados.
-            </p>
-            <button
-              className={styles.resultsButton}
-              onClick={() =>
-                router.push(`/resultados?project=${projectId}&execution=${execution.id}`)
-              }
-              type="button"
-            >
-              Ir a Resultados →
-            </button>
-          </div>
-        ) : null}
-
-        <WizardNav
-          blockedReason={
-            readiness?.is_ready ? null : "Completa las verificaciones bloqueantes para ejecutar."
-          }
-          isBusy={isRunning}
-          nextLabel={execution ? "Volver a ejecutar" : "Ejecutar prueba"}
-          onBack={() => goToStep("configuracion")}
-          onNext={() => void handleRun()}
-        />
-      </StepPanel>
-    </>
+      <WizardNav
+        blockedReason={
+          readiness?.is_ready ? null : "Completa las verificaciones bloqueantes para ejecutar."
+        }
+        isBusy={isRunning}
+        nextLabel={execution ? "Volver a ejecutar" : "Ejecutar prueba"}
+        onBack={() => goToStep("configuracion")}
+        onNext={() => void handleRun()}
+      />
+    </StepPanel>
   );
 }

@@ -8,12 +8,14 @@ import { ParameterEditor } from "@/features/audit-wizard/ui/components/Parameter
 import { ReadinessChecklist } from "@/features/audit-wizard/ui/components/ReadinessChecklist";
 import { StatusMessage } from "@/features/audit-wizard/ui/components/StatusMessage";
 import { StepPanel } from "@/features/audit-wizard/ui/components/StepPanel";
+import { StepTabs, type StepTab } from "@/features/audit-wizard/ui/components/StepTabs";
 import { WizardNav } from "@/features/audit-wizard/ui/components/WizardNav";
 import { useWizard } from "@/features/audit-wizard/state/WizardContext";
 import { api } from "@/lib/api";
 
 import styles from "./ConfigurationStep.module.css";
 
+type SectionId = "parametros" | "periodicidad" | "alistamiento";
 type ParameterEntry = { key: string; value: string };
 
 function toEntries(parameters: Record<string, unknown>): ParameterEntry[] {
@@ -43,6 +45,7 @@ export function ConfigurationStep() {
   const { projectId, testCode, configuration, readiness, goToStep, refresh, setError } =
     useWizard();
 
+  const [section, setSection] = useState<SectionId>("parametros");
   const [entries, setEntries] = useState<ParameterEntry[]>([]);
   const [periodicity, setPeriodicity] = useState<Periodicity>("on_demand");
   const [nextRunOn, setNextRunOn] = useState("");
@@ -93,6 +96,7 @@ export function ConfigurationStep() {
         setError(
           "La prueba no pudo confirmarse como lista. Revisa las verificaciones pendientes.",
         );
+        setSection("alistamiento");
       }
     } catch (saveError) {
       setError(
@@ -110,85 +114,106 @@ export function ConfigurationStep() {
       ? "Marca la casilla de confirmación para avanzar a la ejecución."
       : null;
 
+  const tabs: StepTab[] = [
+    {
+      id: "parametros",
+      label: "Parámetros",
+      state: entries.length > 0 ? "done" : "pending",
+    },
+    { id: "periodicidad", label: "Periodicidad", state: periodicity ? "done" : "pending" },
+    {
+      id: "alistamiento",
+      label: "Prueba lista",
+      state: confirmedReady ? "done" : canConfirm ? "pending" : "blocked",
+    },
+  ];
+
+  const descriptions: Record<SectionId, string> = {
+    parametros:
+      "Los umbrales y políticas los define la organización. El motor no asume valores por defecto.",
+    periodicidad:
+      "Define cada cuánto se repite la prueba dentro del programa de auditoría continua.",
+    alistamiento:
+      "La prueba sólo puede declararse lista cuando todas las verificaciones bloqueantes pasan.",
+  };
+
   return (
-    <>
-      <StepPanel
-        description="Los umbrales y políticas los define la organización. El motor no asume valores por defecto."
-        title="Paso 4 · Parámetros"
-      >
-        <ParameterEditor entries={entries} onChange={setEntries} />
-      </StepPanel>
+    <StepPanel
+      description={descriptions[section]}
+      title="Paso 4 · Configuración"
+      aside={
+        <button
+          className={styles.saveDraft}
+          disabled={isSaving}
+          onClick={() => void handleSave(false)}
+          type="button"
+        >
+          Guardar sin avanzar
+        </button>
+      }
+    >
+      <StepTabs activeId={section} onSelect={(id) => setSection(id as SectionId)} tabs={tabs} />
 
-      <StepPanel
-        description="Define cada cuánto se repite la prueba dentro del programa de auditoría continua."
-        title="Paso 4 · Periodicidad"
-      >
-        <div className={styles.scheduleGrid}>
-          <label className={styles.field}>
-            <span className={styles.label}>Frecuencia</span>
-            <select
-              className={styles.select}
-              onChange={(event) => setPeriodicity(event.target.value as Periodicity)}
-              value={periodicity}
-            >
-              {PERIODICITY_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {PERIODICITY_LABELS[option]}
-                </option>
-              ))}
-            </select>
-          </label>
+      <div className={styles.section}>
+        {section === "parametros" ? (
+          <ParameterEditor entries={entries} onChange={setEntries} />
+        ) : null}
 
-          <label className={styles.field}>
-            <span className={styles.label}>Próxima ejecución prevista</span>
-            <input
-              className={styles.select}
-              onChange={(event) => setNextRunOn(event.target.value)}
-              type="date"
-              value={nextRunOn}
-            />
-          </label>
-        </div>
-      </StepPanel>
+        {section === "periodicidad" ? (
+          <div className={styles.scheduleGrid}>
+            <label className={styles.field}>
+              <span className={styles.label}>Frecuencia</span>
+              <select
+                className={styles.select}
+                onChange={(event) => setPeriodicity(event.target.value as Periodicity)}
+                value={periodicity}
+              >
+                {PERIODICITY_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {PERIODICITY_LABELS[option]}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-      <StepPanel
-        description="La prueba sólo puede declararse lista cuando todas las verificaciones bloqueantes pasan."
-        title="Paso 4 · Confirmar que la prueba está lista"
-      >
-        <ReadinessChecklist readiness={readiness} />
+            <label className={styles.field}>
+              <span className={styles.label}>Próxima ejecución prevista</span>
+              <input
+                className={styles.select}
+                onChange={(event) => setNextRunOn(event.target.value)}
+                type="date"
+                value={nextRunOn}
+              />
+            </label>
+          </div>
+        ) : null}
 
-        <label className={`${styles.confirm} ${canConfirm ? "" : styles.confirmDisabled}`}>
-          <input
-            checked={confirmedReady}
-            disabled={!canConfirm}
-            onChange={(event) => setConfirmedReady(event.target.checked)}
-            type="checkbox"
-          />
-          <span>
-            Confirmo que esta prueba está lista para ejecutarse con los datos, el mapeo y los
-            parámetros revisados.
-          </span>
-        </label>
+        {section === "alistamiento" ? (
+          <>
+            <ReadinessChecklist readiness={readiness} />
+            <label className={`${styles.confirm} ${canConfirm ? "" : styles.confirmDisabled}`}>
+              <input
+                checked={confirmedReady}
+                disabled={!canConfirm}
+                onChange={(event) => setConfirmedReady(event.target.checked)}
+                type="checkbox"
+              />
+              <span>
+                Confirmo que esta prueba está lista para ejecutarse con los datos, el mapeo y los
+                parámetros revisados.
+              </span>
+            </label>
+          </>
+        ) : null}
+      </div>
 
-        <div className={styles.actions}>
-          <button
-            className={styles.saveDraft}
-            disabled={isSaving}
-            onClick={() => void handleSave(false)}
-            type="button"
-          >
-            Guardar sin avanzar
-          </button>
-        </div>
-
-        <WizardNav
-          blockedReason={blockedReason}
-          isBusy={isSaving}
-          nextLabel="Confirmar y continuar a Ejecución"
-          onBack={() => goToStep("datos")}
-          onNext={() => void handleSave(true)}
-        />
-      </StepPanel>
-    </>
+      <WizardNav
+        blockedReason={blockedReason}
+        isBusy={isSaving}
+        nextLabel="Confirmar y continuar a Ejecución"
+        onBack={() => goToStep("datos")}
+        onNext={() => void handleSave(true)}
+      />
+    </StepPanel>
   );
 }

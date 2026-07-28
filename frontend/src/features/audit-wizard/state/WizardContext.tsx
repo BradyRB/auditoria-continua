@@ -8,7 +8,7 @@ import type {
   DataSource,
   ProjectMappings,
   UploadedFile,
-} from "@/features/audit-workbench/domain/types";
+} from "@/domain/audit";
 import type {
   ProjectQualityReport,
   TestConfiguration,
