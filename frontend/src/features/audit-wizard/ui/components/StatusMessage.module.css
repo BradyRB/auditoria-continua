@@ -1,0 +1,47 @@
+.message {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  padding: 0.8rem 1rem;
+}
+
+.title {
+  font-weight: 650;
+  margin: 0;
+}
+
+.body {
+  margin: 0;
+}
+
+.body :global(ul) {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.info {
+  background: var(--surface-muted);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.success {
+  background: var(--success-soft);
+  border-color: rgba(21, 128, 61, 0.28);
+  color: var(--success);
+}
+
+.warning {
+  background: var(--warning-soft);
+  border-color: rgba(180, 83, 9, 0.28);
+  color: var(--warning);
+}
+
+.danger {
+  background: var(--danger-soft);
+  border-color: rgba(185, 28, 28, 0.28);
+  color: var(--danger);
+}

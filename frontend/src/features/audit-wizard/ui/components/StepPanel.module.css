@@ -1,0 +1,45 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.5rem 1.6rem 1.6rem;
+}
+
+.header {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+}
+
+.title {
+  color: var(--text-strong);
+  font-size: 1.15rem;
+  font-weight: 680;
+  margin: 0;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0.3rem 0 0;
+  max-width: 46rem;
+}
+
+.aside {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.body {
+  display: grid;
+  gap: 1.1rem;
+}

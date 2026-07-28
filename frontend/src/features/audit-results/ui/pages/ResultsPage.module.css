@@ -1,0 +1,99 @@
+.page {
+  background:
+    radial-gradient(circle at top right, rgba(29, 78, 216, 0.07), transparent 20%),
+    linear-gradient(180deg, #fbfefd 0%, #eef5f7 100%);
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 78rem;
+  min-height: 100vh;
+  padding: 2rem 1.75rem 3rem;
+}
+
+.header {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--text-strong);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0.4rem 0 0;
+  max-width: 46rem;
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.linkGhost {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.linkGhost:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.projectField {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 32rem;
+}
+
+.projectLabel {
+  color: var(--text-muted);
+  font-size: 0.79rem;
+  font-weight: 640;
+}
+
+.projectSelect {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+}
+
+.projectSelect:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.findings {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 1.5rem 1.1rem 2.5rem;
+  }
+}

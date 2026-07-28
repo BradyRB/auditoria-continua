@@ -1,0 +1,159 @@
+.modeSwitch {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+}
+
+.mode,
+.modeActive {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 620;
+  padding: 0.35rem 0.9rem;
+}
+
+.modeActive {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  color: var(--accent-strong);
+}
+
+.list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.card {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  width: 100%;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.cardSelected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.cardMain {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.cardMeta {
+  color: var(--text-subtle);
+  font-size: 0.8rem;
+}
+
+.cardDescription {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+.cardState {
+  color: var(--accent-strong);
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 680;
+  text-transform: uppercase;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fieldWide {
+  display: grid;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 620;
+}
+
+.input,
+.textarea {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  padding: 0.55rem 0.75rem;
+  width: 100%;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.formActions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.submit {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 640;
+  padding: 0.6rem 1.3rem;
+}
+
+.submit:disabled {
+  background: var(--border-strong);
+  border-color: var(--border-strong);
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

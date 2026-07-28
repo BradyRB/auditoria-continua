@@ -1,0 +1,74 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    command:
+      - sh
+      - -lc
+      - |
+        APP_DIR=/opt/app
+        if [ -f /workspace/backend/main.py ] && [ -f /workspace/backend/pyproject.toml ]; then
+          APP_DIR=/workspace/backend
+        fi
+        cd "$APP_DIR"
+        exec uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      CORS_ALLOW_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      DATA_DIR: /data
+      DATABASE_URL: sqlite+aiosqlite:////storage/auditoria.db
+      MAX_UPLOAD_SIZE_MB: "500"
+      STORAGE_DIR: /storage
+      WATCHFILES_FORCE_POLLING: "true"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request
+          urllib.request.urlopen("http://localhost:8000/health")
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/workspace/backend
+      - ./data:/data
+      - ./storage:/storage
+
+  frontend:
+    build:
+      context: ./frontend
+    command:
+      - sh
+      - -lc
+      - |
+        APP_DIR=/opt/app
+        if [ -f /workspace/frontend/package.json ] && [ -d /workspace/frontend/src ]; then
+          APP_DIR=/workspace/frontend
+        fi
+        cd "$APP_DIR"
+        exec pnpm exec next dev --hostname 0.0.0.0 --port 3000
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/workspace/frontend
+      - type: volume
+        source: frontend_node_modules
+        target: /workspace/frontend/node_modules
+      - type: volume
+        source: frontend_next
+        target: /workspace/frontend/.next
+
+volumes:
+  frontend_next:
+  frontend_node_modules:

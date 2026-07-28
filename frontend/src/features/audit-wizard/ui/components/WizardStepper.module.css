@@ -1,0 +1,120 @@
+.stepper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem 1.25rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  position: relative;
+  padding-right: 0.5rem;
+}
+
+.trigger {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.35rem 0;
+  text-align: left;
+  width: 100%;
+}
+
+.marker {
+  align-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-muted);
+  display: flex;
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  height: 1.85rem;
+  justify-content: center;
+  width: 1.85rem;
+}
+
+.body {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-strong);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--text-subtle);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.connector {
+  background: var(--border);
+  height: 2px;
+  left: calc(1.85rem + 0.65rem);
+  position: absolute;
+  right: 0;
+  top: 1.27rem;
+  z-index: 0;
+}
+
+.connectorDone {
+  background: var(--accent);
+}
+
+.itemCurrent .marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.itemCurrent .label {
+  color: var(--accent-strong);
+}
+
+.itemCompleted .marker {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.itemReachable .trigger:hover .label {
+  color: var(--accent-strong);
+}
+
+.itemLocked .trigger {
+  cursor: not-allowed;
+}
+
+.itemLocked .label,
+.itemLocked .description {
+  color: var(--text-subtle);
+}
+
+@media (max-width: 1080px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .connector {
+    display: none;
+  }
+
+  .description {
+    display: none;
+  }
+}

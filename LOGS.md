@@ -1,0 +1,162 @@
+# LOGS.md
+
+## Proposito
+Este archivo guarda el log de interacciones relevantes, decisiones y cambios realizados en el repositorio.
+
+## Formato sugerido
+Cada entrada debe incluir:
+- fecha
+- solicitud
+- acciones realizadas
+- archivos creados o modificados
+- resultado
+
+## Registro
+
+### 2026-07-27 12:38 - Inicializacion de memoria operativa del repositorio
+- Solicitud: agregar remoto del repositorio y crear archivos de memoria, proyecto, agentes y log; ademas, dejar una forma para que Codex y Claude los consulten antes de iniciar.
+- Acciones realizadas:
+  - se agrego el remoto `origin` con la URL `https://github.com/kirioxGRI/auditoria_continua.git`
+  - se creo `AGENTS.md` como contrato principal para agentes
+  - se creo `CLAUDE.md` como compatibilidad explicita para Claude
+  - se creo `MEMORY.md` para puntos clave persistentes
+  - se creo `PROYECTO.md` para el objetivo del sistema
+  - se creo `LOGS.md` como bitacora de interacciones
+- Archivos creados o modificados:
+  - `AGENTS.md`
+  - `CLAUDE.md`
+  - `MEMORY.md`
+  - `PROYECTO.md`
+  - `LOGS.md`
+- Resultado: repositorio preparado con remoto y documentos base para memoria operativa compartida entre agentes.
+
+### 2026-07-27 15:30 - Validacion de backend minimo con FastAPI
+- Solicitud: configurar y validar el backend minimo con FastAPI en `backend` antes de trabajar en Docker, sin tocar `frontend`, `data`, `storage` ni `tests`.
+- Acciones realizadas:
+  - se verifico que `backend` es un proyecto administrado con `uv` mediante `pyproject.toml`, `uv.lock` y `.venv`
+  - se confirmo que `fastapi` y `uvicorn` estan instalados en el entorno local del backend
+  - se reemplazo `backend/main.py` por una aplicacion minima de FastAPI con endpoint `GET /health`
+  - se ejecuto `uv run uvicorn main:app --reload` en `backend`
+  - se validaron `http://127.0.0.1:8000/health` y `http://127.0.0.1:8000/docs`
+- Archivos creados o modificados:
+  - `backend/main.py`
+  - `LOGS.md`
+- Resultado: backend ejecutandose correctamente en `127.0.0.1:8000`; `/health` responde exactamente `{"status":"ok"}` y Swagger UI esta disponible en `/docs`.
+
+### 2026-07-27 16:23 - Conexion local entre Next.js y FastAPI
+- Solicitud: conectar el frontend Next.js con el endpoint `/health` del backend FastAPI y validar la comunicacion local antes de Docker, sin tocar `data`, `storage` ni `tests`.
+- Acciones realizadas:
+  - se agrego `CORSMiddleware` en `backend/main.py` permitiendo solicitudes desde `http://localhost:3000`
+  - se creo `frontend/.env.local` con `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000`
+  - se reemplazo `frontend/src/app/page.tsx` por un client component con `fetch` nativo, estados de carga, exito y error
+  - se creo `frontend/src/app/page.module.css` para mantener estilos aislados de la pagina
+  - se corrigio una alerta de `eslint` por `setState` sincronico dentro de `useEffect`
+  - se reiniciaron procesos viejos de Uvicorn que retenian el puerto `8000` para dejar activa la instancia nueva con CORS cargado
+  - se ejecutaron `pnpm exec tsc --noEmit`, `pnpm lint`, `uv run uvicorn main:app --reload` y `pnpm dev`
+  - se valido en navegador headless que `http://localhost:3000` renderiza `Backend conectado`
+- Archivos creados o modificados:
+  - `backend/main.py`
+  - `frontend/.env.local`
+  - `frontend/src/app/page.tsx`
+  - `frontend/src/app/page.module.css`
+  - `LOGS.md`
+- Resultado: `http://127.0.0.1:8000/health` responde `{"status":"ok"}` con CORS permitido para `http://localhost:3000`; `http://localhost:3000` muestra `Backend conectado`; TypeScript y ESLint terminan sin errores.
+
+### 2026-07-27 18:40 - Primera version funcional de auditoria continua E2E
+- Solicitud: construir una primera version funcional de extremo a extremo dentro del proyecto existente, manteniendo Docker, con proyectos, fuentes, cargas, perfilado, mapeo canónico, catalogo de 26 pruebas, ejecucion piloto de C-16 y C-30, persistencia en SQLite y visualizacion en frontend.
+- Acciones realizadas:
+  - se reorganizo el backend en modulos `api`, `core`, `database`, `models`, `schemas`, `repositories`, `services`, `ingestion`, `audit_engine` y `tests_catalog`
+  - se agregaron dependencias de `sqlalchemy`, `alembic` y `aiosqlite`
+  - se implementaron modelos SQLite para proyectos, fuentes, archivos, perfiles de columna, mapeos, definiciones de prueba, ejecuciones, hallazgos y logs
+  - se configuro Alembic con migracion inicial y bootstrap idempotente del catalogo
+  - se implemento ingesta de CSV, XLSX y Parquet con hash SHA-256, conservacion del original, normalizacion a Parquet y perfilado de columnas
+  - se implemento el catalogo de 26 pruebas a partir de `PROYECTO.md`
+  - se implemento el motor deterministico base y las pruebas piloto `C-16` y `C-30` con DuckDB
+  - se implementaron endpoints para proyectos, fuentes, archivos, perfiles, catalogo, mapeos, ejecuciones y hallazgos
+  - se construyo una interfaz Next.js modular para crear proyectos, registrar fuentes, cargar archivos, revisar perfiles, mapear campos, ejecutar pruebas y revisar hallazgos
+  - se agregaron pruebas automatizadas iniciales para catalogo, perfilado y pruebas piloto
+  - se documentaron arquitectura, variables de entorno, migraciones, endpoints, flujo y validacion en `README.md`
+- Archivos creados o modificados:
+  - `README.md`
+  - `.env.example`
+  - `docker-compose.yml`
+  - `backend/main.py`
+  - `backend/Dockerfile`
+  - `backend/pyproject.toml`
+  - `backend/alembic.ini`
+  - `backend/app/**`
+  - `backend/tests/**`
+  - `frontend/src/app/layout.tsx`
+  - `frontend/src/app/page.tsx`
+  - `frontend/src/app/globals.css`
+  - `frontend/src/features/audit-workbench/**`
+  - `frontend/src/lib/api.ts`
+  - `PROYECTO.md`
+  - `MEMORY.md`
+  - `LOGS.md`
+- Resultado: el repositorio queda preparado con una primera version funcional integrada para proyectos, cargas, perfilado, mapeos y ejecucion piloto de auditoria continua; la validacion de ejecucion real queda pendiente de correrse localmente por el usuario.
+
+### 2026-07-28 09:20 - Rediseño de la pantalla principal del dashboard
+- Solicitud: ajustar la pantalla principal para que siga la composición visual de referencia con sidebar, métricas superiores, resumen del proyecto, carga de archivos, catálogo y hallazgos recientes.
+- Acciones realizadas:
+  - se rediseñó `AuditWorkbenchPage` como dashboard principal con sidebar fija y área de contenido principal
+  - se crearon componentes específicos para la composición nueva: sidebar, métricas, resumen, carga, catálogo y hallazgos recientes
+  - se mantuvo la mesa operativa debajo del dashboard para no perder el flujo funcional de fuentes, inventario, perfilado, mapeo, ejecuciones y hallazgos detallados
+  - se ajustaron estilos para alinear la dirección visual con la referencia proporcionada
+- Archivos creados o modificados:
+  - `frontend/src/features/audit-workbench/ui/pages/AuditWorkbenchPage.tsx`
+  - `frontend/src/features/audit-workbench/ui/pages/AuditWorkbenchPage.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/Glyph.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/DashboardSidebar.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/DashboardSidebar.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/StatsStrip.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/StatsStrip.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/ProjectSummaryCard.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/ProjectSummaryCard.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/UploadDashboardCard.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/UploadDashboardCard.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/TestsOverviewCard.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/TestsOverviewCard.module.css`
+  - `frontend/src/features/audit-workbench/ui/components/FindingsOverviewCard.tsx`
+  - `frontend/src/features/audit-workbench/ui/components/FindingsOverviewCard.module.css`
+  - `LOGS.md`
+- Resultado: la pantalla principal quedó reestructurada como dashboard visual principal, preservando la lógica de datos existente y dejando la operación detallada en una sección inferior del mismo flujo.
+
+### 2026-07-28 - Asistente de 5 pasos y pantalla independiente de Resultados
+- Solicitud: convertir el sistema en un wizard de cinco pasos (Proyecto, Prueba, Datos, Configuración, Ejecución) y, al terminar, llevar al usuario a una pantalla independiente de Resultados con revisión de excepciones, clasificación de hallazgos, adjunto de evidencias y generación de informe.
+- Acciones realizadas:
+  - se modeló `TestConfiguration` para separar el catálogo inmutable del encargo del usuario: objetivo, alcance, criterio de excepción, parámetros, periodicidad y confirmación de alistamiento
+  - se extendió `Finding` con `classification`, `reviewer_note` y `reviewed_at`, y se agregaron las entidades `FindingEvidence` y `AuditReport`
+  - se creó la migración `20260728_0002` y se verificó su ejecución sobre una base limpia
+  - se implementó `DataQualityService`, que deriva el veredicto de calidad del perfilado real de columnas
+  - se implementó `TestConfigurationService` con la verificación de alistamiento como única fuente de verdad, y se conectó a la ejecución para rechazar pruebas no listas y heredar sus parámetros
+  - se implementaron los servicios de revisión de hallazgos, evidencias con SHA-256 e informes en Markdown
+  - se agregaron las rutas de configuración, calidad, hallazgos, evidencias e informes, y se registraron en el router
+  - se construyó el asistente en el frontend con rutas propias por paso bajo `/wizard/*`, contexto compartido, stepper con estado real y navegación bloqueada por verificaciones
+  - se construyó `/resultados` como pantalla independiente con filtros, resumen, clasificación, evidencias e informes descargables
+  - se hizo configurable `CORS_ALLOW_ORIGINS` y se reflejó en `.env.example` y `docker-compose.yml`
+- Defectos preexistentes corregidos en el camino:
+  - `AuditLogService` rompía al serializar fechas a JSON, lo que impedía crear proyectos con período
+  - `DuckDBService.register_parquet_view` usaba un parámetro preparado en un `CREATE VIEW`, lo que hacía fallar toda carga de archivos
+  - `AuditWorkbenchPage` usaba `DataSource` sin importarlo, con lo que `tsc` no pasaba
+  - varios componentes escribían estado de forma síncrona dentro de efectos, con lo que `pnpm lint` no pasaba
+- Archivos creados o modificados:
+  - `backend/app/models/entities.py`
+  - `backend/app/database/alembic/versions/20260728_0002_wizard_review_and_reports.py`
+  - `backend/app/core/config.py`, `backend/app/core/constants.py`, `backend/app/main.py`
+  - `backend/app/schemas/{test_configuration,quality,evidence,report,execution}.py`
+  - `backend/app/repositories/{test_configurations,evidences,reports,executions}.py`
+  - `backend/app/services/{test_configurations,quality,findings,evidences,reports,executions,audit_logs}.py`
+  - `backend/app/api/routes/{test_configurations,quality,findings,reports}.py`, `backend/app/api/router.py`
+  - `backend/app/ingestion/duckdb_service.py`, `backend/pyproject.toml`
+  - `backend/tests/conftest.py`, `backend/tests/test_wizard_flow.py`
+  - `frontend/src/app/wizard/**`, `frontend/src/app/resultados/**`, `frontend/src/app/globals.css`
+  - `frontend/src/features/audit-wizard/**`, `frontend/src/features/audit-results/**`
+  - `frontend/src/lib/api.ts`, `frontend/src/features/audit-workbench/**`
+  - `.env.example`, `docker-compose.yml`, `MEMORY.md`, `LOGS.md`
+- Validación ejecutada:
+  - `uv run pytest`: 9 pruebas en verde, incluidas tres de integración que recorren el asistente completo de extremo a extremo
+  - `pnpm exec tsc --noEmit` y `pnpm lint`: sin errores ni advertencias
+  - `pnpm build`: compila y genera las 9 rutas
+  - prueba de humo con backend y frontend reales: se creó un proyecto, se cargaron dos archivos, se validó calidad, se mapearon seis campos, se configuró y confirmó la prueba C-16, se ejecutó (2 registros analizados, 1 excepción), se clasificó el hallazgo, se adjuntó evidencia y se generó y descargó el informe; se verificó en navegador headless que el asistente y la pantalla de Resultados renderizan esos datos reales
+- Resultado: el sistema queda operando como asistente de cinco pasos con una pantalla independiente de Resultados, con el alistamiento verificado en el backend y trazabilidad desde el encargo hasta el informe firmado por revisión humana.

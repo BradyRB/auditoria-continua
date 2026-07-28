@@ -1,0 +1,122 @@
+.card {
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.7rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1.6rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.left {
+  display: flex;
+  gap: 1rem;
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.08), rgba(15, 118, 110, 0.04));
+  color: #0f766e;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #0f172a;
+}
+
+.header p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+}
+
+.link {
+  border: 0;
+  background: transparent;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.testCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1rem;
+  background: #ffffff;
+  text-align: left;
+}
+
+.testCardActive {
+  border-color: rgba(15, 118, 110, 0.5);
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.12);
+}
+
+.codeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.codeRow strong {
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.codeRow span {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.08);
+  color: #0f766e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.name {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.description {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.94rem;
+}
+
+.book {
+  color: #0f766e;
+  font-size: 1.2rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  justify-self: start;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(229, 248, 247, 0.95), rgba(245, 252, 252, 0.95));
+  color: #0f766e;
+  font-weight: 700;
+}

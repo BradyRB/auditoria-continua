@@ -1,0 +1,166 @@
+.search {
+  display: block;
+}
+
+.srOnly {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.searchInput {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  padding: 0.55rem 0.85rem;
+  width: 100%;
+}
+
+.searchInput:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.catalog {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  max-height: 26rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.testCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.testCard:hover {
+  border-color: var(--accent);
+}
+
+.testCardSelected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.testHeader {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.testCode {
+  color: var(--accent-strong);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.testCategory {
+  background: var(--surface-muted);
+  border-radius: 999px;
+  color: var(--text-subtle);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  padding: 0.12rem 0.5rem;
+  text-transform: uppercase;
+}
+
+.testName {
+  color: var(--text-strong);
+  font-size: 0.93rem;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+.testDescription {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.brief {
+  display: grid;
+  gap: 1rem;
+}
+
+.reference {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.95rem;
+}
+
+.referenceTitle {
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.referenceText {
+  color: var(--text-strong);
+  font-size: 0.87rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.referenceMeta {
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.label {
+  color: var(--text-strong);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.hint {
+  color: var(--text-subtle);
+  font-size: 0.79rem;
+  line-height: 1.4;
+  margin-bottom: 0.15rem;
+}
+
+.textarea {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  padding: 0.6rem 0.8rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}

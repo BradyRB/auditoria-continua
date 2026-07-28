@@ -1,0 +1,7 @@
+.loading {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+  padding: 3rem 2rem;
+  text-align: center;
+}
