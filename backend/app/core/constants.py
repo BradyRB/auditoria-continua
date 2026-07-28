@@ -35,9 +35,44 @@ CANONICAL_FIELD_SYNONYMS: dict[str, tuple[str, ...]] = {
         "loan_balance",
     ),
     "ledger_balance": ("ledger_balance", "saldo_mayor", "balance_mayor", "general_ledger_balance"),
+    "record_id": ("record_id", "id_registro", "row_id"),
+    "accounting_account": (
+        "accounting_account",
+        "account_code",
+        "cuenta_contable",
+        "codigo_cuenta",
+    ),
+    "product_code": ("product_code", "codigo_producto", "producto"),
+    "portfolio_type": ("portfolio_type", "tipo_cartera"),
+    "deposit_type": ("deposit_type", "tipo_captacion", "tipo_deposito"),
+    "balance_type": ("balance_type", "tipo_saldo"),
+    "module_code": ("module_code", "codigo_modulo", "modulo"),
+    "core_account_code": ("core_account_code", "cuenta_core"),
+    "currency_code": ("currency_code", "currency", "moneda"),
+    "branch_code": ("branch_code", "branch", "sucursal"),
+    "cost_center": ("cost_center", "centro_costo"),
+    "business_unit": ("business_unit", "unidad_negocio"),
+    "component_type": ("component_type", "tipo_componente"),
+    "principal_balance": ("principal_balance", "saldo_capital", "saldo_principal"),
+    "total_book_balance": ("total_book_balance", "saldo_libros", "saldo_total"),
+    "balance_amount": ("balance_amount", "saldo_core", "core_balance"),
+    "ending_balance": ("ending_balance", "saldo_final", "ledger_balance"),
+    "loan_status": ("loan_status", "estado_prestamo", "status"),
+    "account_status": ("account_status", "estado_cuenta", "status"),
+    "as_of_date": ("as_of_date", "fecha_corte", "cutoff_date"),
+    "mapping_id": ("mapping_id", "id_mapeo"),
+    "source_account": ("source_account", "cuenta_origen"),
+    "target_gl_account": ("target_gl_account", "cuenta_mayor_destino"),
+    "target_accounting_account": (
+        "target_accounting_account",
+        "cuenta_contable_destino",
+    ),
+    "enabled": ("enabled", "activo", "habilitado"),
+    "mapping_version": ("mapping_version", "version_mapeo"),
+    "sign_multiplier": ("sign_multiplier", "multiplicador_signo"),
 }
 
-IMPLEMENTED_TEST_CODES = {"C-16", "C-30"}
+IMPLEMENTED_TEST_CODES = {"C-16", "C-30", "C-31", "C-32"}
 
 # Periodicidad con la que la organización repite una prueba configurada.
 PERIODICITY_OPTIONS: tuple[str, ...] = (

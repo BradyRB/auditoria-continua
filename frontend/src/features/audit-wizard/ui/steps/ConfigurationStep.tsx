@@ -20,9 +20,15 @@ type ParameterEntry = { key: string; value: string };
 
 function toEntries(parameters: Record<string, unknown>): ParameterEntry[] {
   return Object.entries(parameters)
-    // `executed_sql` lo agrega el motor al ejecutar; no es un parámetro editable.
-    .filter(([key]) => key !== "executed_sql")
-    .map(([key, value]) => ({ key, value: String(value ?? "") }));
+    // Estos campos los agrega el motor al ejecutar; no son parámetros editables.
+    .filter(([key]) => key !== "executed_sql" && key !== "rule_result")
+    .map(([key, value]) => ({
+      key,
+      value:
+        value !== null && typeof value === "object"
+          ? JSON.stringify(value)
+          : String(value ?? ""),
+    }));
 }
 
 /** Conserva el tipo numérico o booleano cuando el texto lo permite. */
@@ -34,6 +40,15 @@ function toParameters(entries: ParameterEntry[]): Record<string, unknown> {
       result[entry.key] = raw === "true";
     } else if (raw !== "" && !Number.isNaN(Number(raw))) {
       result[entry.key] = Number(raw);
+    } else if (
+      (raw.startsWith("{") && raw.endsWith("}")) ||
+      (raw.startsWith("[") && raw.endsWith("]"))
+    ) {
+      try {
+        result[entry.key] = JSON.parse(raw);
+      } catch {
+        result[entry.key] = raw;
+      }
     } else {
       result[entry.key] = raw;
     }

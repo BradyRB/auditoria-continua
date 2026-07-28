@@ -1,16 +1,41 @@
 from __future__ import annotations
 
+import duckdb
+
 from app.audit_engine.base import BaseAuditTest
-from app.audit_engine.models import ExecutionArtifacts, FindingDraft, TestExecutionContext
+from app.audit_engine.library_adapter import (
+    RULE_SPECS,
+    execute_library_rule,
+    has_rule_configuration,
+)
+from app.audit_engine.models import (
+    AuditTestRun,
+    ExecutionArtifacts,
+    FindingDraft,
+    TestExecutionContext,
+)
 
 
 class LoanAuxiliaryAgainstLedgerTest(BaseAuditTest):
     code = "C-30"
 
+    def execute(
+        self,
+        connection: duckdb.DuckDBPyConnection,
+        context: TestExecutionContext,
+    ) -> AuditTestRun:
+        if has_rule_configuration(context):
+            return execute_library_rule(connection, context, RULE_SPECS[self.code])
+        return super().execute(connection, context)
+
     def build_sql(self, context: TestExecutionContext) -> ExecutionArtifacts:
         sources = self.resolve_sources(context)
-        auxiliary = next(source for source in sources.values() if source.source_type == "loan_auxiliary")
-        ledger = next(source for source in sources.values() if source.source_type == "general_ledger")
+        auxiliary = next(
+            source for source in sources.values() if source.source_type == "loan_auxiliary"
+        )
+        ledger = next(
+            source for source in sources.values() if source.source_type == "general_ledger"
+        )
 
         tolerance_amount = float(context.parameters.get("tolerance_amount", 0))
         tolerance_percentage = float(context.parameters.get("tolerance_percentage", 0))
@@ -42,12 +67,26 @@ class LoanAuxiliaryAgainstLedgerTest(BaseAuditTest):
             COALESCE(auxiliary.period, ledger.period) AS period,
             auxiliary.auxiliary_balance,
             ledger.ledger_balance,
-            ABS(COALESCE(auxiliary.auxiliary_balance, 0) - COALESCE(ledger.ledger_balance, 0)) AS difference_amount,
+            ABS(
+                COALESCE(auxiliary.auxiliary_balance, 0)
+                - COALESCE(ledger.ledger_balance, 0)
+            ) AS difference_amount,
             CASE
-                WHEN GREATEST(ABS(COALESCE(auxiliary.auxiliary_balance, 0)), ABS(COALESCE(ledger.ledger_balance, 0)), 1) = 0 THEN 0
+                WHEN GREATEST(
+                    ABS(COALESCE(auxiliary.auxiliary_balance, 0)),
+                    ABS(COALESCE(ledger.ledger_balance, 0)),
+                    1
+                ) = 0 THEN 0
                 ELSE
-                    ABS(COALESCE(auxiliary.auxiliary_balance, 0) - COALESCE(ledger.ledger_balance, 0))
-                    / GREATEST(ABS(COALESCE(auxiliary.auxiliary_balance, 0)), ABS(COALESCE(ledger.ledger_balance, 0)), 1)
+                    ABS(
+                        COALESCE(auxiliary.auxiliary_balance, 0)
+                        - COALESCE(ledger.ledger_balance, 0)
+                    )
+                    / GREATEST(
+                        ABS(COALESCE(auxiliary.auxiliary_balance, 0)),
+                        ABS(COALESCE(ledger.ledger_balance, 0)),
+                        1
+                    )
                     * 100
             END AS difference_percentage
         FROM auxiliary
@@ -55,13 +94,27 @@ class LoanAuxiliaryAgainstLedgerTest(BaseAuditTest):
             ON auxiliary.account_code = ledger.account_code
             AND auxiliary.period = ledger.period
         WHERE
-            ABS(COALESCE(auxiliary.auxiliary_balance, 0) - COALESCE(ledger.ledger_balance, 0)) > {tolerance_amount}
+            ABS(
+                COALESCE(auxiliary.auxiliary_balance, 0)
+                - COALESCE(ledger.ledger_balance, 0)
+            ) > {tolerance_amount}
             OR (
                 CASE
-                    WHEN GREATEST(ABS(COALESCE(auxiliary.auxiliary_balance, 0)), ABS(COALESCE(ledger.ledger_balance, 0)), 1) = 0 THEN 0
+                    WHEN GREATEST(
+                        ABS(COALESCE(auxiliary.auxiliary_balance, 0)),
+                        ABS(COALESCE(ledger.ledger_balance, 0)),
+                        1
+                    ) = 0 THEN 0
                     ELSE
-                        ABS(COALESCE(auxiliary.auxiliary_balance, 0) - COALESCE(ledger.ledger_balance, 0))
-                        / GREATEST(ABS(COALESCE(auxiliary.auxiliary_balance, 0)), ABS(COALESCE(ledger.ledger_balance, 0)), 1)
+                        ABS(
+                            COALESCE(auxiliary.auxiliary_balance, 0)
+                            - COALESCE(ledger.ledger_balance, 0)
+                        )
+                        / GREATEST(
+                            ABS(COALESCE(auxiliary.auxiliary_balance, 0)),
+                            ABS(COALESCE(ledger.ledger_balance, 0)),
+                            1
+                        )
                         * 100
                 END
             ) > {tolerance_percentage}

@@ -3,7 +3,10 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "P-02",
         "name": "Evergreening o mora oculta",
         "category": "sustantiva",
-        "description": "Detecta cartera deteriorada aparentemente mantenida vigente mediante renovaciones o reestructuraciones.",
+        "description": (
+            "Detecta cartera deteriorada aparentemente mantenida vigente mediante "
+            "renovaciones o reestructuraciones."
+        ),
         "objective": "Identificar créditos potencialmente renovados para ocultar mora o deterioro.",
         "required_sources": [
             "maestro_prestamos",
@@ -26,7 +29,10 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "P-04",
         "name": "Desembolsos fuera de política",
         "category": "sustantiva",
-        "description": "Identifica créditos aprobados o desembolsados fuera de las condiciones definidas en la política.",
+        "description": (
+            "Identifica créditos aprobados o desembolsados fuera de las condiciones "
+            "definidas en la política."
+        ),
         "objective": "Encontrar créditos fuera de política y su evidencia de excepción.",
         "required_sources": ["politica_credito", "maestro_creditos", "expedientes"],
         "required_fields": [
@@ -42,8 +48,12 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "P-05",
         "name": "Concentración de garantes y garantías",
         "category": "sustantiva",
-        "description": "Detecta concentración excesiva de riesgo en un garante o reutilización de garantías.",
-        "objective": "Encontrar garantes o garantías con exposición agregada sobre el límite permitido.",
+        "description": (
+            "Detecta concentración excesiva de riesgo en un garante o reutilización de garantías."
+        ),
+        "objective": (
+            "Encontrar garantes o garantías con exposición agregada sobre el límite permitido."
+        ),
         "required_sources": ["garantes_garantias", "prestamos", "avaluos", "politica_limites"],
         "required_fields": [
             "guarantor_identifier",
@@ -58,7 +68,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "P-06",
         "name": "Cuentas dormidas reactivadas",
         "category": "sustantiva",
-        "description": "Detecta uso inusual de cuentas inactivas tras reactivación o cambios de contacto.",
+        "description": (
+            "Detecta uso inusual de cuentas inactivas tras reactivación o cambios de contacto."
+        ),
         "objective": "Identificar cuentas reactivadas con actividad posterior atípica.",
         "required_sources": ["historial_cuentas", "cambios_contacto", "transacciones"],
         "required_fields": [
@@ -76,7 +88,12 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "category": "sustantiva",
         "description": "Identifica operaciones con tasas, plazos o condiciones no autorizadas.",
         "objective": "Detectar operaciones fuera de rango o sin respaldo de autorización.",
-        "required_sources": ["tabla_tasas", "maestro_operaciones", "actas_comite", "autorizaciones"],
+        "required_sources": [
+            "tabla_tasas",
+            "maestro_operaciones",
+            "actas_comite",
+            "autorizaciones",
+        ],
         "required_fields": [
             "product_code",
             "agreed_rate",
@@ -90,7 +107,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "P-10",
         "name": "Desviación del perfil KYC",
         "category": "sustantiva",
-        "description": "Detecta transacciones incompatibles con ingresos o actividad económica declarada.",
+        "description": (
+            "Detecta transacciones incompatibles con ingresos o actividad económica declarada."
+        ),
         "objective": "Señalar socios con desviaciones del perfil transaccional esperado.",
         "required_sources": ["perfil_kyc", "historial_transaccional", "umbrales_cumplimiento"],
         "required_fields": [
@@ -140,7 +159,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "name": "Empleados desvinculados contra core bancario",
         "category": "cruce_de_datos",
         "description": "Detecta ex-empleados con acceso activo al core transaccional.",
-        "objective": "Encontrar usuarios del core vigentes pertenecientes a personas desvinculadas.",
+        "objective": (
+            "Encontrar usuarios del core vigentes pertenecientes a personas desvinculadas."
+        ),
         "required_sources": ["empleados_desvinculados", "usuarios_core"],
         "required_fields": [
             "employee_identifier",
@@ -156,7 +177,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "name": "Empleados desvinculados contra VPN o acceso remoto",
         "category": "cruce_de_datos",
         "description": "Detecta credenciales remotas activas para ex-empleados.",
-        "objective": "Identificar credenciales de acceso remoto vigentes tras la baja del empleado.",
+        "objective": (
+            "Identificar credenciales de acceso remoto vigentes tras la baja del empleado."
+        ),
         "required_sources": ["empleados_desvinculados", "credenciales_remotas", "logs_remotos"],
         "required_fields": [
             "employee_identifier",
@@ -186,7 +209,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "code": "C-20",
         "name": "Core bancario contra Active Directory: usuarios fantasma",
         "category": "cruce_de_datos",
-        "description": "Detecta usuarios del core sin identidad correspondiente en el directorio corporativo.",
+        "description": (
+            "Detecta usuarios del core sin identidad correspondiente en el directorio corporativo."
+        ),
         "objective": "Conciliar usuarios del core con Active Directory.",
         "required_sources": ["usuarios_core", "active_directory"],
         "required_fields": ["core_username", "core_status", "ad_username", "ad_status"],
@@ -197,7 +222,9 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "name": "Usuarios privilegiados contra lista autorizada",
         "category": "cruce_de_datos",
         "description": "Detecta privilegios administrativos no autorizados o vencidos.",
-        "objective": "Comparar usuarios privilegiados con la lista formal de autorizaciones vigentes.",
+        "objective": (
+            "Comparar usuarios privilegiados con la lista formal de autorizaciones vigentes."
+        ),
         "required_sources": ["usuarios_privilegiados", "lista_autorizada"],
         "required_fields": ["privileged_username", "system_name", "approved_role", "granted_role"],
         "default_severity": "critica",
@@ -244,7 +271,12 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "description": "Verifica que cada crédito se desembolse a cuentas del deudor.",
         "objective": "Detectar desembolsos enviados a cuentas que no pertenecen al deudor.",
         "required_sources": ["maestro_creditos", "cuentas_socios", "log_desembolso"],
-        "required_fields": ["loan_id", "debtor_identifier", "disbursement_account", "account_owner"],
+        "required_fields": [
+            "loan_id",
+            "debtor_identifier",
+            "disbursement_account",
+            "account_owner",
+        ],
         "default_severity": "alta",
     },
     {
@@ -293,8 +325,28 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "category": "cruce_de_datos",
         "description": "Detecta diferencias entre el auxiliar de préstamos y el mayor general.",
         "objective": "Conciliar saldo del auxiliar de cartera contra el mayor contable.",
-        "required_sources": ["loan_auxiliary", "general_ledger"],
-        "required_fields": ["account_code", "period", "auxiliary_balance", "ledger_balance"],
+        "required_sources": [
+            "loan_portfolio_subledger",
+            "general_ledger_balances",
+            "account_mapping",
+        ],
+        "required_fields": [
+            "accounting_account",
+            "product_code",
+            "portfolio_type",
+            "currency_code",
+            "branch_code",
+            "component_type",
+            "principal_balance",
+            "loan_status",
+            "as_of_date",
+            "ending_balance",
+            "mapping_id",
+            "source_account",
+            "target_gl_account",
+            "enabled",
+            "mapping_version",
+        ],
         "default_severity": "alta",
     },
     {
@@ -303,18 +355,60 @@ AUDIT_TEST_CATALOG: list[dict] = [
         "category": "cruce_de_datos",
         "description": "Detecta diferencias entre captaciones operativas y pasivos contables.",
         "objective": "Conciliar saldos del auxiliar de captaciones contra el mayor.",
-        "required_sources": ["auxiliar_captaciones", "mayor_captacion"],
-        "required_fields": ["account_code", "period", "auxiliary_balance", "ledger_balance"],
+        "required_sources": [
+            "deposit_subledger",
+            "general_ledger_deposit_balances",
+            "deposit_account_mapping",
+        ],
+        "required_fields": [
+            "accounting_account",
+            "product_code",
+            "deposit_type",
+            "currency_code",
+            "branch_code",
+            "component_type",
+            "principal_balance",
+            "account_status",
+            "as_of_date",
+            "ending_balance",
+            "mapping_id",
+            "source_account",
+            "target_gl_account",
+            "enabled",
+            "mapping_version",
+        ],
         "default_severity": "alta",
     },
     {
         "code": "C-32",
         "name": "Core bancario contra sistema contable",
         "category": "cruce_de_datos",
-        "description": "Verifica la integridad de los saldos transferidos entre core y contabilidad.",
+        "description": (
+            "Verifica la integridad de los saldos transferidos entre core y contabilidad."
+        ),
         "objective": "Detectar diferencias no explicadas entre saldos operativos y contables.",
-        "required_sources": ["saldos_core", "saldos_contables", "mapa_cuentas"],
-        "required_fields": ["product_code", "account_code", "period", "core_balance", "ledger_balance"],
+        "required_sources": [
+            "core_balances",
+            "accounting_system_balances",
+            "core_accounting_mapping",
+        ],
+        "required_fields": [
+            "module_code",
+            "core_account_code",
+            "product_code",
+            "balance_type",
+            "currency_code",
+            "branch_code",
+            "balance_amount",
+            "as_of_date",
+            "accounting_account",
+            "ending_balance",
+            "mapping_id",
+            "target_accounting_account",
+            "sign_multiplier",
+            "enabled",
+            "mapping_version",
+        ],
         "default_severity": "alta",
     },
     {

@@ -6,7 +6,8 @@ from pathlib import Path
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.audit_engine import get_audit_test
-from app.audit_engine.models import ResolvedMapping, TestExecutionContext
+from app.audit_engine.base import BaseAuditTest
+from app.audit_engine.models import AuditTestRun, ResolvedMapping, TestExecutionContext
 from app.ingestion.duckdb_service import DuckDBService
 from app.models.entities import AuditExecution, Finding
 from app.repositories.executions import AuditExecutionRepository, FindingRepository
@@ -51,7 +52,7 @@ class ExecutionService:
 
         audit_test = get_audit_test(payload.test_code)
         if audit_test is None:
-            raise ValueError("This phase only implements deterministic execution for C-16 and C-30.")
+            raise ValueError("Deterministic execution is not implemented for the selected test.")
 
         # Cuando la prueba fue definida con el asistente, su verificación de
         # alistamiento manda: no se ejecuta nada que el wizard declare no listo.
@@ -114,15 +115,21 @@ class ExecutionService:
             required_sources=test_definition.required_sources,
             mappings=resolved_mappings,
             parameters=effective_parameters,
+            execution_id=execution.id,
+            started_at=execution.started_at,
         )
 
         try:
-            records_analyzed, finding_drafts, executed_sql = self._run_test(project_id, audit_test, context)
-            execution.records_analyzed = records_analyzed
-            execution.exceptions_found = len(finding_drafts)
-            execution.status = "completed"
+            run = self._run_test(project_id, audit_test, context)
+            execution.records_analyzed = run.records_analyzed
+            execution.exceptions_found = len(run.findings)
+            execution.status = run.execution_status
             execution.completed_at = datetime.utcnow()
-            execution.parameters = {**effective_parameters, "executed_sql": executed_sql}
+            execution.parameters = {
+                **effective_parameters,
+                "executed_sql": run.executed_sql,
+                "rule_result": run.result_payload,
+            }
 
             findings = [
                 Finding(
@@ -140,19 +147,20 @@ class ExecutionService:
                     evidence=item.evidence,
                     review_status="pending_review",
                 )
-                for item in finding_drafts
+                for item in run.findings
             ]
             await self.findings.create_many(findings)
-            await self.configuration_service.mark_executed(project_id, payload.test_code)
+            if run.execution_status == "completed":
+                await self.configuration_service.mark_executed(project_id, payload.test_code)
             await self.audit_logs.record(
-                "execution.completed",
+                f"execution.{run.execution_status}",
                 "audit_execution",
                 execution.id,
                 {
                     "project_id": project_id,
                     "test_code": payload.test_code,
-                    "records_analyzed": records_analyzed,
-                    "exceptions_found": len(finding_drafts),
+                    "records_analyzed": run.records_analyzed,
+                    "exceptions_found": len(run.findings),
                 },
             )
         except Exception as exc:
@@ -174,11 +182,15 @@ class ExecutionService:
             raise ValueError("Execution could not be loaded after completion.")
         return detail
 
-    def _run_test(self, project_id: str, audit_test, context: TestExecutionContext) -> tuple[int, list, str]:
+    def _run_test(
+        self,
+        project_id: str,
+        audit_test: BaseAuditTest,
+        context: TestExecutionContext,
+    ) -> AuditTestRun:
         service = DuckDBService(project_id)
         with service.connect() as connection:
-            records_analyzed, findings, executed_sql = audit_test.execute(connection, context)
-        return records_analyzed, findings, executed_sql
+            return audit_test.execute(connection, context)
 
     async def list_project_executions(self, project_id: str) -> list[AuditExecution]:
         return await self.executions.list_by_project(project_id)

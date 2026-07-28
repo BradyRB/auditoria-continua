@@ -1,11 +1,32 @@
 from __future__ import annotations
 
+import duckdb
+
 from app.audit_engine.base import BaseAuditTest
-from app.audit_engine.models import ExecutionArtifacts, FindingDraft, TestExecutionContext
+from app.audit_engine.library_adapter import (
+    RULE_SPECS,
+    execute_library_rule,
+    has_rule_configuration,
+)
+from app.audit_engine.models import (
+    AuditTestRun,
+    ExecutionArtifacts,
+    FindingDraft,
+    TestExecutionContext,
+)
 
 
 class TerminatedEmployeesAgainstActiveDirectoryTest(BaseAuditTest):
     code = "C-16"
+
+    def execute(
+        self,
+        connection: duckdb.DuckDBPyConnection,
+        context: TestExecutionContext,
+    ) -> AuditTestRun:
+        if has_rule_configuration(context):
+            return execute_library_rule(connection, context, RULE_SPECS[self.code])
+        return super().execute(connection, context)
 
     def build_sql(self, context: TestExecutionContext) -> ExecutionArtifacts:
         sources = self.resolve_sources(context)
