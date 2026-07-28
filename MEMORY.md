@@ -4,7 +4,7 @@
 - Proyecto: Kiriox `auditoria_continua`
 - Objetivo: construir un sistema de auditoria continua de clase mundial
 - Enfoque: arquitectura modular, trazabilidad total y orientacion a produccion
-- Repositorio remoto principal: `https://github.com/kirioxGRI/auditoria_continua.git`
+- Repositorio remoto principal: `https://github.com/kirioxGRI/auditoria-continua.git` (con guion; la URL antigua `auditoria_continua` con guion bajo quedó como redirección)
 
 ## Principios permanentes
 - Pensar y construir como dueno del sistema completo.
