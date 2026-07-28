@@ -249,7 +249,8 @@ Cada entrada debe incluir:
   - C-30: 17/17
   - C-31: 16/16
   - C-32: 17/17
-  - suite completa: 76/76, cobertura combinada de 94%
+  - adaptador Parquet real para C-16/C-30/C-31/C-32: 6/6
+  - suite completa: 79/79, cobertura combinada de 94%
   - Ruff dirigido a la integración: sin errores y formato correcto
   - mypy estricto: sin errores en 44 archivos
   - frontend: TypeScript, ESLint y build Next.js en verde

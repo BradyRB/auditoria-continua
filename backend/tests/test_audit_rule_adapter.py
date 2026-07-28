@@ -1,11 +1,16 @@
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import polars as pl
+import pytest
 
 from app.audit_engine.models import ResolvedMapping, TestExecutionContext
 from app.audit_engine.registry import get_audit_test
+from tests.rule_core.c30 import conftest as c30_fixtures
+from tests.rule_core.c31 import conftest as c31_fixtures
+from tests.rule_core.c32 import conftest as c32_fixtures
 
 
 def _mapping(
@@ -134,3 +139,67 @@ def test_adapter_preserves_blocking_quality_result(tmp_path: Path) -> None:
 
 def test_registry_exposes_all_integrated_rules() -> None:
     assert all(get_audit_test(code) is not None for code in ("C-16", "C-30", "C-31", "C-32"))
+
+
+@pytest.mark.parametrize(
+    ("code", "configuration_fixture", "sources_fixture"),
+    [
+        ("C-30", c30_fixtures.c30_configuration, c30_fixtures.c30_sources),
+        ("C-31", c31_fixtures.c31_configuration, c31_fixtures.c31_sources),
+        ("C-32", c32_fixtures.c32_configuration, c32_fixtures.c32_sources),
+    ],
+)
+def test_financial_rule_adapters_execute_mapped_parquet(
+    tmp_path: Path,
+    code: str,
+    configuration_fixture: Any,
+    sources_fixture: Any,
+) -> None:
+    configuration = configuration_fixture.__wrapped__()
+    sources = sources_fixture.__wrapped__()
+    mappings: list[ResolvedMapping] = []
+    source_metadata: dict[str, dict[str, object]] = {}
+
+    for source_name, batch in sources:
+        path = tmp_path / f"{source_name}.parquet"
+        records = [
+            {key: None if value is None else str(value) for key, value in record.items()}
+            for record in batch.records
+        ]
+        pl.DataFrame(records, infer_schema_length=None).write_parquet(path)
+        canonical_fields = sorted({key for record in records for key in record})
+        mappings.extend(
+            _mapping(source_name, source_name, path, canonical_field)
+            for canonical_field in canonical_fields
+        )
+        source_metadata[source_name] = {
+            "source_as_of": batch.source_as_of,
+            "extracted_at": batch.extracted_at,
+            "source_system": batch.source_system,
+            "source_timezone": batch.source_timezone,
+            "schema_version": batch.schema_version,
+        }
+
+    context = TestExecutionContext(
+        project_id=f"project-{code.lower()}",
+        test_code=code,
+        required_fields=[],
+        required_sources=[name for name, _ in sources],
+        mappings=mappings,
+        parameters={
+            "rule_configuration": configuration.model_dump(mode="json"),
+            "source_metadata": source_metadata,
+        },
+        execution_id=f"execution-{code.lower()}",
+        started_at=datetime(2026, 7, 1, 14, tzinfo=UTC),
+    )
+    audit_test = get_audit_test(code)
+    assert audit_test is not None
+
+    run = audit_test.execute(duckdb.connect(":memory:"), context)
+
+    assert run.execution_status == "completed"
+    assert run.records_analyzed > 0
+    assert run.result_payload is not None
+    assert run.result_payload["test_code"] == code
+    assert len(run.result_payload["source_summaries"]) == 3
