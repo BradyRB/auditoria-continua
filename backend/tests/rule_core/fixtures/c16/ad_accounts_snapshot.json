@@ -1,0 +1,63 @@
+[
+  {
+    "record_reference": "ad-alice",
+    "employeeid": "emp001",
+    "cedula": "00100000011",
+    "samaccountname": "alice",
+    "status": " Enabled ",
+    "lastlogontimestamp": "2026-04-20T09:00:00-04:00",
+    "last_logon_source": "lastLogonTimestamp"
+  },
+  {
+    "record_reference": "ad-alice-alt",
+    "employee_id": "EMP.001",
+    "username": "ALICE.ALT",
+    "enabled": true,
+    "last_logon_at": null
+  },
+  {
+    "record_reference": "ad-bob",
+    "employee_id": "EMP-002",
+    "username": "bob",
+    "account_status": "disabled",
+    "last_logon_at": "2026-05-09T08:00:00-04:00",
+    "last_logon_source": "lastLogon"
+  },
+  {
+    "record_reference": "ad-carol",
+    "employee_id": "EMP-003",
+    "username": "CAROL",
+    "enabled": "yes",
+    "last_logon_at": "2026-05-16T08:00:00-04:00",
+    "last_logon_source": "security_event_export"
+  },
+  {
+    "record_reference": "ad-national-only",
+    "national_id": "001-0000004-4",
+    "username": "nat.only",
+    "enabled": "active"
+  },
+  {
+    "record_reference": "ad-username-only",
+    "username": " username.only ",
+    "enabled": "enabled"
+  },
+  {
+    "record_reference": "ad-dup",
+    "employee_id": "EMP-DUP",
+    "username": "duplicate.employee",
+    "enabled": true
+  },
+  {
+    "record_reference": "ad-orphan",
+    "employee_id": "EMP-ACTIVE",
+    "username": "active.employee",
+    "enabled": true
+  },
+  {
+    "record_reference": "ad-unknown-state",
+    "employee_id": "EMP-UNKNOWN",
+    "username": "unknown.state",
+    "enabled": "perhaps"
+  }
+]

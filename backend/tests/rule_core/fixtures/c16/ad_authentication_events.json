@@ -1,0 +1,31 @@
+[
+  {
+    "record_reference": "event-carol-post",
+    "username": "carol",
+    "event_at": "2026-05-16T08:00:00-04:00",
+    "event_type": "interactive_logon",
+    "authentication_success": true,
+    "source_ip": "192.0.2.10"
+  },
+  {
+    "record_reference": "event-alice-before",
+    "username": "alice",
+    "event_at": "2026-04-25T09:00:00-04:00",
+    "event_type": "interactive_logon",
+    "authentication_success": true
+  },
+  {
+    "record_reference": "event-alice-after-cutoff",
+    "username": "alice",
+    "event_at": "2026-07-01T09:00:00-04:00",
+    "event_type": "interactive_logon",
+    "authentication_success": true
+  },
+  {
+    "record_reference": "event-bob-failed",
+    "username": "bob",
+    "event_at": "2026-05-11T09:00:00-04:00",
+    "event_type": "interactive_logon",
+    "authentication_success": false
+  }
+]

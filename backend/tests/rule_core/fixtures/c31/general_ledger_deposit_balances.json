@@ -1,0 +1,10 @@
+[
+  {"record_id":"g-001","accounting_account":"210001","product_code":"SAV","deposit_type":"SAVINGS","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"1000.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-001"},
+  {"record_id":"g-002","accounting_account":"210002","product_code":"TERM","deposit_type":"TERM_DEPOSIT","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"2000.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-002"},
+  {"record_id":"g-003","accounting_account":"210003","product_code":"CERT","deposit_type":"CERTIFICATE","currency_code":"DOP","branch_code":"002","component_type":"PRINCIPAL","ending_balance":"3000.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-003"},
+  {"record_id":"g-004","accounting_account":"210004","product_code":"SAV","deposit_type":"SAVINGS","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"2490.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-004"},
+  {"record_id":"g-005","accounting_account":"210005","product_code":"ORPHAN","deposit_type":"SAVINGS","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"25.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-005"},
+  {"record_id":"g-007","accounting_account":"002107","product_code":"SAV","deposit_type":"SAVINGS","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"-100.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-007"},
+  {"record_id":"g-008","accounting_account":"210008","product_code":"SAV","deposit_type":"SAVINGS","currency_code":"USD","branch_code":"003","component_type":"PRINCIPAL","ending_balance":"1.000,00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-008"},
+  {"record_id":"g-010","accounting_account":"210010","product_code":"SAV","deposit_type":"SAVINGS","currency_code":"DOP","branch_code":"001","component_type":"PRINCIPAL","ending_balance":"0.00","as_of_date":"2026-06-30","source_record_reference":"gl31-ref-010"}
+]

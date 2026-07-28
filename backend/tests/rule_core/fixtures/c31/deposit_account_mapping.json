@@ -1,0 +1,13 @@
+[
+  {"mapping_id":"m31-001","source_account":"D001","target_gl_account":"210001","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-001"},
+  {"mapping_id":"m31-002","source_account":"D002","target_gl_account":"210002","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-002"},
+  {"mapping_id":"m31-003","source_account":"D003","target_gl_account":"210003","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-003"},
+  {"mapping_id":"m31-004","source_account":"D004","target_gl_account":"210004","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-004"},
+  {"mapping_id":"m31-005","source_account":"NEVER_PRESENT","product_code":"ORPHAN","target_gl_account":"210005","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-005"},
+  {"mapping_id":"m31-006","source_account":"D006","target_gl_account":"210006","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-006"},
+  {"mapping_id":"m31-007","source_account":"000D07","target_gl_account":"002107","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-007"},
+  {"mapping_id":"m31-008","source_account":"D008","target_gl_account":"210008","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-008"},
+  {"mapping_id":"m31-009","source_account":"D009","target_gl_account":"210009","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-009"},
+  {"mapping_id":"m31-010","source_account":"D010","target_gl_account":"210010","enabled":true,"priority":"1","mapping_version":"SYNTH-1","effective_from":"2026-01-01","source_record_reference":"map31-ref-010"},
+  {"mapping_id":"m31-old","source_account":"OLD","target_gl_account":"219999","enabled":true,"priority":"1","mapping_version":"SYNTH-OLD","effective_to":"2025-12-31","source_record_reference":"map31-ref-old"}
+]

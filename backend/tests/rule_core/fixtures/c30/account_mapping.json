@@ -1,0 +1,19 @@
+[
+  {"mapping_id": "map-p1", "source_account": "AUX-001", "product_code": "P1", "currency_code": "DOP", "branch_code": "01", "component_type": "PRINCIPAL", "target_gl_account": "001100", "effective_from": "2026-01-01", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p1"},
+  {"mapping_id": "map-p1-duplicate", "source_account": "AUX-001", "product_code": "P1", "currency_code": "DOP", "branch_code": "01", "component_type": "PRINCIPAL", "target_gl_account": "001100", "effective_from": "2026-01-01", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p1-dup"},
+  {"mapping_id": "map-p2", "product_code": "P2", "currency_code": "DOP", "target_gl_account": "001200", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p2"},
+  {"mapping_id": "map-p3", "product_code": "P3", "currency_code": "DOP", "target_gl_account": "001300", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p3"},
+  {"mapping_id": "map-p4", "product_code": "P4", "currency_code": "DOP", "target_gl_account": "001400", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p4"},
+  {"mapping_id": "map-p5", "product_code": "P5", "currency_code": "DOP", "target_gl_account": "001500", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p5"},
+  {"mapping_id": "map-p6-a", "product_code": "P6", "currency_code": "DOP", "target_gl_account": "001600", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p6-a"},
+  {"mapping_id": "map-p6-b", "product_code": "P6", "currency_code": "DOP", "target_gl_account": "001601", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p6-b"},
+  {"mapping_id": "map-p7", "product_code": "P7", "currency_code": "DOP", "target_gl_account": "001700", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p7"},
+  {"mapping_id": "map-p8", "product_code": "P8", "currency_code": "USD", "target_gl_account": "001800", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p8"},
+  {"mapping_id": "map-p9-a", "product_code": "P9", "currency_code": "DOP", "branch_code": "01", "target_gl_account": "001900", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p9-a"},
+  {"mapping_id": "map-p9-b", "product_code": "P9", "currency_code": "DOP", "branch_code": "02", "target_gl_account": "001900", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p9-b"},
+  {"mapping_id": "map-p10", "product_code": "P10", "currency_code": "DOP", "target_gl_account": "002000", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p10"},
+  {"mapping_id": "map-p11", "product_code": "P11", "currency_code": "DOP", "target_gl_account": "002000", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p11"},
+  {"mapping_id": "map-p12", "product_code": "P12", "currency_code": "DOP", "target_gl_account": "002100", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p12"},
+  {"mapping_id": "map-p13-old", "product_code": "P13", "currency_code": "DOP", "target_gl_account": "002200", "effective_to": "2025-12-31", "enabled": true, "priority": 1, "mapping_version": "SYNTH-OLD", "source_record_reference": "map-ref-p13-old"},
+  {"mapping_id": "map-p14", "product_code": "P14", "currency_code": "DOP", "target_gl_account": "002300", "enabled": true, "priority": 1, "mapping_version": "SYNTH-1", "source_record_reference": "map-ref-p14"}
+]

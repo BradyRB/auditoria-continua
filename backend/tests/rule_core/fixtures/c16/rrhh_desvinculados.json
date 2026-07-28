@@ -1,0 +1,70 @@
+[
+  {
+    "record_reference": "hr-001",
+    "employee_id": " EMP-001 ",
+    "national_id": "001-0000001-1",
+    "username": " ALICE ",
+    "full_name": "Persona Ficticia Uno",
+    "termination_date": "2026-05-01"
+  },
+  {
+    "record_reference": "hr-002",
+    "employee_id": "EMP-002",
+    "national_id": "001-0000002-2",
+    "username": "bob",
+    "full_name": "Persona Ficticia Dos",
+    "termination_date": "2026-05-10T12:00:00-04:00"
+  },
+  {
+    "record_reference": "hr-003",
+    "employee_id": "EMP-003",
+    "national_id": "001-0000003-3",
+    "username": "carol",
+    "full_name": "Persona Ficticia Tres",
+    "termination_date": "2026-05-15T17:00:00-04:00"
+  },
+  {
+    "record_reference": "hr-004",
+    "national_id": "001 0000004 4",
+    "full_name": "Persona Ficticia Cuatro",
+    "termination_date": "2026-05-20"
+  },
+  {
+    "record_reference": "hr-005",
+    "username": "Username.Only",
+    "full_name": "Persona Ficticia Cinco",
+    "termination_date": "2026-05-25"
+  },
+  {
+    "record_reference": "hr-dup-a",
+    "employee_id": "EMP-DUP",
+    "national_id": "001-0000010-0",
+    "termination_date": "2026-04-01"
+  },
+  {
+    "record_reference": "hr-dup-b",
+    "employee_id": "EMP-DUP",
+    "national_id": "001-0000011-1",
+    "termination_date": "2026-04-02"
+  },
+  {
+    "record_reference": "hr-invalid-date",
+    "employee_id": "EMP-INVALID",
+    "termination_date": "31/99/2026"
+  },
+  {
+    "record_reference": "hr-no-key",
+    "full_name": "Persona Sin Clave",
+    "termination_date": "2026-04-10"
+  },
+  {
+    "record_reference": "hr-future",
+    "employee_id": "EMP-FUTURE",
+    "termination_date": "2026-07-15"
+  },
+  {
+    "record_reference": "hr-no-ad-match",
+    "employee_id": "EMP-NO-MATCH",
+    "termination_date": "2026-04-15"
+  }
+]
