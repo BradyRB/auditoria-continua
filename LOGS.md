@@ -212,3 +212,61 @@ Cada entrada debe incluir:
   - se verifico por medicion de posiciones que en los pasos 3, 4 y 5 los botones del pie comparten una unica linea
   - `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build` y `uv run pytest`: sin errores
 - Resultado: la creacion de proyecto funciona, cada pantalla expone una unica fila de acciones y se elimino la causa por la que la aplicacion parecia muerta en Docker.
+
+### 2026-07-28 - Integracion de C-16, C-30, C-31 y C-32 en el motor oficial
+- Solicitud: trasladar conceptualmente las cuatro reglas validadas desde el
+  prototipo aislado al repositorio oficial, adaptándolas al motor, catálogo,
+  persistencia, API y asistente existentes, sin crear una aplicación paralela.
+- Descubrimiento inicial:
+  - `prueba_brady` estaba limpia y coincidía exactamente con `upstream/main`
+  - `origin` apuntaba a `BradyRB/auditoria-continua` y `upstream` a
+    `kirioxGRI/auditoria-continua`
+  - el backend tenía 9 pruebas verdes
+  - Ruff global ya fallaba antes de la integración y el frontend estuvo
+    inicialmente bloqueado por la edad mínima de una dependencia
+- Acciones realizadas:
+  - se integró `backend/audit_rules` como dominio backend-neutral con contratos
+    Pydantic, normalización, controles de calidad, SQL DuckDB y resultados de
+    C-16, C-30, C-31 y C-32
+  - se creó `app/audit_engine/library_adapter.py` para leer columnas mapeadas
+    desde Parquet, construir `SourceBatch`, ejecutar la regla y traducir sus
+    hallazgos a `FindingDraft`
+  - se extendió el resultado del motor con `AuditTestRun`, conservando el
+    desempaquetado legado y añadiendo estado y payload serializable
+  - el servicio de ejecuciones conserva `rule_result`, propaga `blocked` y sólo
+    marca como ejecutada una prueba completada
+  - se registraron C-31 y C-32 y se actualizaron catálogo, sinónimos y
+    `IMPLEMENTED_TEST_CODES`
+  - C-16 y C-30 conservan compatibilidad con sus ejecuciones previas cuando no
+    existe `rule_configuration`
+  - el editor genérico de parámetros ahora conserva objetos JSON anidados
+  - se declararon explícitamente ambos paquetes para el build y se incluyeron
+    los recursos SQL en el wheel
+  - se añadieron únicamente `pytz`, `tzdata`, `mypy` y `pytest-cov`
+  - se amplió `.gitignore` para cobertura, builds, wheels y distribuciones
+- Validación ejecutada:
+  - C-16: 14/14
+  - C-30: 17/17
+  - C-31: 16/16
+  - C-32: 17/17
+  - suite completa: 76/76, cobertura combinada de 94%
+  - Ruff dirigido a la integración: sin errores y formato correcto
+  - mypy estricto: sin errores en 44 archivos
+  - frontend: TypeScript, ESLint y build Next.js en verde
+  - build backend: sdist y wheel en verde; instalación aislada, imports,
+    registro de las cuatro reglas y recursos SQL verificados
+  - `docker compose config --quiet`: correcto; el build de imágenes no se pudo
+    ejecutar porque Docker Desktop no estaba iniciado
+- Fallos globales preexistentes conservados:
+  - Ruff global reporta 65 incidencias fuera del alcance (37 E501, 24 UP037 y
+    4 I001) y 16 archivos oficiales aún no formateados
+  - Alembic emite tres advertencias por `path_separator`
+  - Compose advierte que `APP_DIR` no está definido al interpolar el comando
+- Seguridad:
+  - todos los fixtures son sintéticos
+  - no se incorporaron datos reales, secretos, `.env`, bases, cachés, wheels ni
+    rutas locales
+  - no se implementaron C-29, C-33 ni C-34
+- Resultado: las cuatro reglas quedan consumibles por el backend y el frontend
+  oficiales, con C-31 y C-32 validadas por primera vez dentro del repositorio
+  oficial.

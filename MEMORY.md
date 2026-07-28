@@ -46,7 +46,26 @@ Antes de iniciar cualquier tarea, el agente debe leer:
 - Los originales viven en `/data/uploads` y los datasets normalizados en `/data/normalized`.
 - El catálogo de pruebas se siembra de forma idempotente en el arranque del backend.
 - El mapeo canónico en esta fase es determinístico y requiere confirmación humana.
-- Los `source_type` canónicos iniciales para las pruebas piloto son `terminated_employees`, `active_directory`, `loan_auxiliary` y `general_ledger`.
+- Los `source_type` de compatibilidad de C-16 son `terminated_employees` y
+  `active_directory`. El contrato validado acepta además
+  `ad_authentication_events`.
+- C-30 usa `loan_portfolio_subledger`, `general_ledger_balances` y
+  `account_mapping`; C-31 usa `deposit_subledger`,
+  `general_ledger_deposit_balances` y `deposit_account_mapping`; C-32 usa
+  `core_balances`, `accounting_system_balances` y `core_accounting_mapping`.
+- La lógica de dominio de C-16, C-30, C-31 y C-32 vive en
+  `backend/audit_rules` y permanece desacoplada de FastAPI, SQLite y Next.js.
+  `app/audit_engine/library_adapter.py` es la única traducción entre Parquet
+  mapeado, contratos Pydantic, `FindingDraft` y el servicio de ejecuciones.
+- Las reglas validadas reciben `rule_configuration` y `source_metadata` como
+  JSON explícito. Nunca se inventan fecha de corte, vigencia de fuente,
+  tolerancia, signo o política de mapeo. Una calidad bloqueante se conserva como
+  estado de ejecución `blocked`.
+- El resultado serializable completo de una regla se conserva en
+  `AuditExecution.parameters["rule_result"]`; los hallazgos continúan en el
+  modelo oficial `Finding`.
+- C-16 y C-30 conservan un modo legado temporal cuando no reciben
+  `rule_configuration`; C-31 y C-32 siempre exigen el contrato validado.
 
 ## Decisiones duraderas del asistente y de resultados
 - El flujo de trabajo del producto es un asistente de cinco pasos (Proyecto, Prueba, Datos, Configuración, Ejecución) más una pantalla independiente de Resultados. Los pasos son rutas propias bajo `/wizard/*`; Resultados vive en `/resultados`.

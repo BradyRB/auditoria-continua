@@ -9,7 +9,7 @@ Primera versión funcional de extremo a extremo para:
 - perfilar estructura y calidad
 - mapear columnas a campos canónicos
 - registrar el catálogo de 26 pruebas
-- ejecutar C-16 y C-30 con DuckDB
+- ejecutar C-16, C-30, C-31 y C-32 con DuckDB
 - persistir estado, ejecuciones y hallazgos en SQLite
 - visualizar el flujo desde Next.js
 
@@ -198,15 +198,20 @@ Las pestañas muestran su propio estado (`✓` cumplido, `•` pendiente,
 - DuckDB se usa por proyecto para cruces y conciliaciones analíticas reproducibles.
 - Los mapeos son determinísticos por nombres normalizados y confirmación humana.
 - El catálogo de 26 pruebas se carga de forma idempotente desde `PROYECTO.md`.
+- Las reglas C-16, C-30, C-31 y C-32 viven en `backend/audit_rules` como
+  dominio backend-neutral; `app/audit_engine/library_adapter.py` traduce los
+  Parquet mapeados y sus resultados al servicio, persistencia y API existentes.
+- `rule_configuration` y `source_metadata` son parámetros JSON explícitos.
+  El motor no inventa fechas de corte, tolerancias, signos ni vigencia de fuentes.
 
 ## Limitaciones actuales
 
-- Solo C-16 y C-30 están implementadas con ejecución completa; para el resto del
-  catálogo el asistente marca el motor como no disponible y bloquea la ejecución.
+- C-16, C-30, C-31 y C-32 están implementadas con ejecución determinística. Las
+  demás pruebas del catálogo permanecen no disponibles.
 - No hay autenticación todavía.
 - No hay IA ni matching probabilístico avanzado.
 - La detección de codificación CSV es razonable, no exhaustiva.
-- No se implementaron aún las otras 24 pruebas del motor.
+- No se implementaron C-29, C-33, C-34 ni las demás pruebas pendientes.
 
 ## Próximo trabajo pendiente
 
